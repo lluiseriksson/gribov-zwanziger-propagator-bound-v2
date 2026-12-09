@@ -1,0 +1,49 @@
+import GribovZwanzigerLattice
+
+open GribovZwanzigerLattice
+
+#print axioms popoviciu_bound_int
+#print axioms popoviciu_even_sharp_witness
+#print axioms popoviciu_su3_exact_bound
+#print axioms popoviciu_odd_sharp_witness
+#print axioms popoviciu_su2_exact
+#print axioms popoviciu_su3_sharp_witness
+#print axioms c_ad_sq_odd_strictly_sharper
+#print axioms midpoint_L2_collapse
+#print axioms midpoint_checkerboard_annihilation
+#print axioms link_operator_real_symmetric
+#print axioms link_operator_annihilates_constants
+#print axioms link_operator_injective_L_ge_3
+#print axioms link_checkerboard_nonzero_L4_d2
+#print axioms link_shifted_parity_involution
+#print axioms link_shifted_parity_intertwining
+#print axioms su2_negation_not_automorphism
+#print axioms su2_adjoint_casimir_exact
+#print axioms su2_quartic_color_traces
+#print axioms color_cubic_trace_refutes_negation_symmetry
+#print axioms marginal_evenness_from_fiber_involution
+#print axioms dipole_kinetic_energy_exact
+#print axioms dipole_link_bound_two_orientations
+#print axioms global_operator_ceiling_algebra
+#print axioms plane_wave_trig_cancellation
+#print axioms plane_wave_zero_mode_bound_algebra
+#print axioms d2_L3_tan_ceiling_exact
+#print axioms d2_universal_propagator_constants_su2_su3
+#print axioms schur_complement_convexity_cleared
+#print axioms horizon_hessian_perfect_square
+#print axioms horizon_global_coercivity_cleared
+#print axioms horizon_weak_field_exact_sum
+#print axioms brascamp_lieb_rgz_zero_mode_cleared
+#print axioms jacobi_minor_singularity_cancellation
+#print axioms sv1_pointwise_identity
+#print axioms ibp_sv1_sign_criterion
+#print axioms exact_L3_d2_lattice_sums
+#print axioms exact_L3_d2_g4_two_loop_rational_witness
+#print axioms ir_tree_scaling_exponent_violation
+#print axioms rgz_Q_at_M2_positive
+#print axioms rgz_complex_pole_discriminant
+#print axioms rgz_residue_product_negative
+#print axioms rgz_regime_II_light_pole_and_C0
+#print axioms rgz_regime_III_heavy_pole_and_C_pos
+#print axioms os_hankel_2x2_determinant_identity
+#print axioms discrete_scaling_sum_rule_negativity

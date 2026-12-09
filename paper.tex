@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=0.95in,bottom=0.95in,left=1.18in,right=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\newcommand{\leanid}[1]{{\scriptsize\nolinkurl{#1}}}
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Mlink}{M^{\mathrm{link}}}
+\newcommand{\Msym}{M^{\mathrm{sym}}}
+\newcommand{\Mvone}{M^{\mathrm{v1}}}
+\newcommand{\Wlink}{W^{\mathrm{link}}}
+\newcommand{\Wsym}{W^{\mathrm{sym}}}
+\newcommand{\Hlink}{H^{\mathrm{link}}}
+\newcommand{\Omegalink}{\Omega^{\mathrm{link}}}
+\newcommand{\Omegasym}{\Omega^{\mathrm{sym}}}
+\newcommand{\Plink}{P_{\mathrm{link}}}
+\newcommand{\cad}{c_{\mathrm{ad}}}
+\newcommand{\dhat}{\hat{\partial}}
+\newcommand{\khat}{\hat{k}}
+\newcommand{\qhat}{\hat{q}}
+\newcommand{\phat}{\hat{p}}
+\newcommand{\tildeI}{\tilde{I}_1}
+
+\title{\textbf{Exact Finite-Volume Gribov--Zwanziger Lattice Measures: Link-Difference Faddeev--Popov Geometry, Deterministic Horizon Bounds, Brascamp--Lieb Propagator Inequalities, Spectral Positivity No-Go Theorems, and Complete Adjudication of Version 1}}
+
+\author{
+  \textbf{Lluis Eriksson}\\[3pt]
+  Independent Researcher, \"{O}stersund, Sweden\\
+  \texttt{editor@airr.science}
+}
+
+\date{December 2026 \quad(\textbf{Version 2} of \texttt{ARR-2026-0PJHG1P2B09S2SXM})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\sloppy
+We present a complete, self-contained Version~2 reconstruction of \texttt{ARR-2026-0PJHG1P2B09S2SXM}. Every unproved or mathematically defective claim of Version~1~\cite{Eriksson2026v1}---including the non-symmetric forward-difference operator $\Mvone$, the total $L=2$ collapse and even-$L\ge 4$ staggered checkerboard kernel of the site-midpoint operator $\Msym$, the false determinant-negation symmetry $\det' M(A)=\det' M(-A)$ for $A_\perp\neq 0$, the divergent horizon-boundary variance $\Var(h_i)=+\infty$ breaking Lemma~14, the missed $d=2$ infrared divergence and invalid $O(N^{-(m-1)})$ scaling of tree-level remainders, the non-vanishing $O(g^4)$ fluctuation curvature shift refuting the claimed thermodynamic limit, the finite-volume $d=3$ sign-flip artifact in Remark~18(ii), and all residual mass-gap framing---is explicitly retracted and adjudicated with exact finite-lattice proofs and symbolic witnesses.
+
+In their place, we establish five unconditional finite-volume theorem groups for periodic lattices $\Lambda=(\Z/L\Z)^d$ ($L\ge 3$, $d\ge 2$, gauge group $\mathrm{SU}(N_c)$, $N_c\ge 2$):
+(1)~replacing $\Msym$ by the exact real-symmetric lattice link-difference Faddeev--Popov operator $\Mlink(A)$ eliminates both the $L=2$ site collapse and the even-$L$ checkerboard kernel, restores strict injectivity of $\Wlink|_{V_0^\perp}$ and strict convexity of $-\ln\det'\Mlink$ for all $L\ge 3$, and provides the exact link-shifted parity involution $(\Plink A)_\mu(x)=-A_\mu(-x-\hat\mu)$ preserving lattice Landau transversality and proving marginal evenness $V_{\mathrm{eff}}(-s)=V_{\mathrm{eff}}(s)$ despite $\det'\Mlink(A)\neq\det'\Mlink(-A)$;
+(2)~combining the sharp $\su(N_c)$ Popoviciu adjoint constant $\cad(N_c)^2 = 2/N_c$ ($N_c$ even) or $2N_c/(N_c^2-1)$ ($N_c$ odd) with a two-site orthogonal color dipole yields the volume-independent pointwise link ceiling $\|A_\mu(x)\|_2 < 4d/(g\,\cad(N_c))$ and global operator bound $0\prec \Mlink(A)\prec 4d(d+1)\mathbf{1}$ on $\Omegalink$, while an exact real plane-wave test vector cancels all $A_\perp$ modes identically to give $\|s_\mu\|_2 < (2\sqrt{N}/(g\,\cad(N_c)))\tan(\pi/L)$ and an unconditional volume-uniform $d=2$ bound $D_{d=2}(0) < \frac{8L^2\tan^2(\pi/L)}{(N_c^2-1)\cad(N_c)^2 g^2}$ valid for \emph{every} probability measure supported in $\Omegalink$ (including full Wilson Yang--Mills in minimal Landau gauge);
+(3)~the exact lattice link-horizon functional $\Hlink(A)$ is globally convex on $\Omegalink$ (by Schur complement and an exact perfect-square Hessian identity) and uniformly quadratically coercive, $\Hlink(A)\ge \frac{g^2 N_c}{2d(d+1)}\|A\|_2^2$, yielding Brascamp--Lieb propagator bounds $D(k)\le (\khat^2+m_A^2)^{-1}$ ($k\neq 0$) and $D(0)\le \frac{d}{(d-1)m_A^2}$ for refined Gribov--Zwanziger measures ($m_A>0$, $\gamma\ge 0$, $p>0$);
+(4)~complete analytic adjudication of Version~1 proves the boundary moment dichotomy $\mathbb{E}_{\mu_p}[|h_i|^q]<\infty \iff q<p+1$ alongside exact Jacobi-minor cancellation of the $1/\lambda_1^2$ pole in $V_{\mathrm{eff}}''(0)$, the exact finite-lattice identity $S_{\mathrm{v1}}(L)=2\tildeI(L)-I_1(L)/d$ with exact $d=3$ sign flip at $L_*(3)=42$, and the closed-form $O(g^4)$ two-loop curvature shift (exact value $23/11664$ on $L=3,d=2,\mathrm{SU}(2)$; $\Theta(L^2)$ in $d=2$, $\Theta(\ln L)$ in $d=3$, strictly positive $O(1)$-in-$N$ limit in $d=4$); and
+(5)~a universal three-regime spectral-positivity no-go theorem proves via $Q(M^2)=\lambda^4>0$ and the exact $2\times 2$ Osterwalder--Schrader Hankel determinant $\det H_2(\tau)=-\frac{\lambda^4}{4\omega_-\omega_+(r_+-r_-)^2}(e^{-\omega_-\tau}-e^{-\omega_+\tau})^2<0$ that \emph{every} Gribov--Zwanziger or Refined Gribov--Zwanziger propagator ($\lambda>0$) violates K\"all\'en--Lehmann and Osterwalder--Schrader reflection positivity---even in the regime where $C(t)>0$ decays exponentially for all $t\ge 0$---establishing conclusively that Landau-gauge $D(0)$ bounds do not imply a physical Yang--Mills mass gap.
+
+All algebraic, combinatorial, spectral, and positivity-violation theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (45 audited headline theorems, zero \texttt{sorry}, zero warnings under \texttt{-DwarningAsError=true}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}) and cross-verified by an AST-audited zero-float SymPy/\texttt{Fraction} suite (7 suites, 8/8 \texttt{pytest -W error})~\cite{Eriksson2026Repo}. No continuum-limit or Clay Millennium Yang--Mills mass-gap claim is made.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Gribov--Zwanziger measure, lattice Landau gauge, link-difference Faddeev--Popov operator, Popoviciu inequality, Brascamp--Lieb inequality, Zwanziger horizon function, Osterwalder--Schrader reflection positivity, Lean~4 formalization.
+
+\tableofcontents
+\clearpage
+
+%=============================================================================
+\section{Introduction, Retraction Ledger, and Epistemic Scope}
+\label{sec:intro}
+%=============================================================================
+
+The Gribov problem~\cite{Gribov1978,Zwanziger1989,DellAntonioZwanziger1991,VandersickelZwanziger2012} asks how restricting Landau-gauge field configurations to the first Gribov region $\Omega=\{A\in\mathcal{A}_T : M(A)\succ 0\}$ alters infrared gluon correlations. In lattice Monte Carlo simulations of pure Yang--Mills theory in minimal Landau gauge, the zero-momentum gluon propagator $D(0)$ is observed to vanish in $d=2$ and remain finite and nonzero in $d=3,4$~\cite{CucchieriMendes2008,CucchieriMendes2010,Bogolubsky2009,OliveiraSilva2012}, prompting both the Zwanziger horizon-function formulation~\cite{Zwanziger1994,Zwanziger2004} and the Refined Gribov--Zwanziger (RGZ) framework with dimension-two condensates~\cite{Dudal2008}.
+
+Version~1 of the present record (\texttt{ARR-2026-0PJHG1P2B09S2SXM v1}~\cite{Eriksson2026v1}) attempted to derive a volume-uniform upper bound $D(0)\le C_{d,N_c}/g^2$ and an exact thermodynamic-limit formula for a simplified quadratic-kinetic Gribov--Zwanziger lattice measure on $(\Z/L\Z)^d$ ($d\ge 2$, $L\ge 2$). Although archival revisions of Version~1 withdrew the overclaiming ``Mass Gap'' title and diagnosed the non-symmetry of its earliest forward-difference operator $\Mvone$, an independent mathematical audit revealed that \emph{both} retained headline claims of Version~1 fail mathematically across multiple structural points.
+
+Rather than patching a broken proof sketch, Version~2 performs a complete, self-contained mathematical reconstruction. Every defect of Version~1 is explicitly retracted and turned into an exact obstruction theorem or explicit symbolic witness (Section~\ref{sec:adjudication}), the defective site-midpoint operator $\Msym$ is replaced by the canonical real-symmetric link-difference lattice Faddeev--Popov operator $\Mlink(A)$ (Section~\ref{sec:operators}), and unconditional finite-volume horizon, coercivity, propagator, and spectral-positivity no-go theorems are proved in full detail (Sections~\ref{sec:horizon-bounds}--\ref{sec:positivity-nogo}).
+
+\subsection{Explicit Version 1 Retraction and Adjudication Ledger}
+\label{sec:retraction-ledger}
+
+Table~\ref{tab:retraction} records every mathematical flaw identified in Version~1 (and its archival cover revisions), its exact refutation mechanism, and the exact Version~2 replacement theorem.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.35cm}
+  >{\raggedright\arraybackslash}p{4.10cm}
+  >{\raggedright\arraybackslash}p{4.10cm}
+  >{\raggedright\arraybackslash}p{3.45cm}@{}}
+\toprule
+\textbf{v1 Item} & \textbf{Defect Identified} & \textbf{Exact Refutation / Diagnosis} & \textbf{v2 Replacement} \\
+\midrule
+Title / Def.~4 & Advertised ``Mass Gap'' / exponential clustering from $D(0)<\infty$. & $D(0)<\infty$ allows algebraic decay $C(t)\sim t^{-2}$; GZ/RGZ violates OS positivity. & Thms.~\ref{thm:rgz-nogo}--\ref{thm:logical-independence} (no-go \& scope). \\
+$\Mvone$ (Sec.~3.5) & Claimed ``manifestly self-adjoint'' and log-concave. & Non-symmetric; negative small-$L$ curvature; log-concavity fails. & Thms.~\ref{thm:v1-sym-obstructions} \&~\ref{thm:Mlink-structure} ($\Mlink$). \\
+$\Msym$ at $L=2$ (Thm.~5, Lem.~17) & Claimed uniform bound for all $L\ge 2$ via compactness. & On $(\Z/2\Z)^d$, $\dhat^{\mathrm{sym}}\equiv 0$, $\Msym(A)=M_0$, $Z=+\infty$, $D(0)=+\infty$. & Thm.~\ref{thm:v1-sym-obstructions}(a) ($L=2$ collapse) \& $L\ge 3$. \\
+$\Msym$ even $L\ge 4$ (Lem.~6) & Claimed $-\ln\det'\Msym$ strictly convex and $\Omegasym$ bounded. & Staggered checkerboard mode $B\neq 0$ lies in $\ker \Wsym$; $\Omegasym$ unbounded. & Thms.~\ref{thm:v1-sym-obstructions}(b), \ref{thm:Mlink-structure}(b), \ref{thm:dipole-ceiling}. \\
+Lem.~10 ($\det' M(-A)$) & Claimed $\det' M(A)=\det' M(-A)$ for all $A\in\Omega$; wrong parity. & False for $A_\perp\neq 0$: exact $L=3,d=2$ cubic trace $-\sqrt{3}/1152\neq 0$; site parity breaks $\dhat^-\cdot A=0$. & Thm.~\ref{thm:v1-sym-obstructions}(c) \& Thm.~\ref{thm:Mlink-structure}(c) ($\Plink$). \\
+Lem.~14 ($\Var(h_i)$) & Claimed uniform Brascamp--Lieb bound on cumulants $\kappa_n(h_i)$. & Near generic smooth $\partial\Omega$, $(\det' M)h_i^2\sim c/t\notin L^1$, so $\Var_{\mu_1}(h_i)=+\infty$. & Thm.~\ref{thm:horizon-moments} (moment dichotomy \& Jacobi cancellation). \\
+Eq.~(14) \& Lem.~16 ($d\ge 2$) & Claimed $\tildeI<\infty$ in $d\ge 2$ and $O(N^{-(m-1)})$ tree remainders. & In $d=2$, $\tildeI(L)\sim \frac{1}{4\pi}\ln L\to\infty$; $2m$-th trace is $\Theta(N^{m(2/d-1)})$ ($N^{-2/3}$ in $d=3$). & Thm.~\ref{thm:lattice-sums-ir} (exact IR scaling) \& Thm.~\ref{thm:plane-wave-d2} ($d=2$ bound). \\
+Thm.~5 ($L\to\infty$ limit) & Claimed $\Delta(s)-\Delta(0)=O(N^{-1})$ giving exact $D(0)$. & Exact $O(g^4)$ two-loop shift is $\Theta(L^2)$ ($d=2$), $\Theta(\ln L)$ ($d=3$), and $c_4>0$ ($d=4$). & Thm.~\ref{thm:two-loop-g4} (exact $O(g^4)$ shift) \& Thm.~\ref{thm:bl-bounds} (RGZ bounds). \\
+Rem.~18(ii) & Claimed $S_{\mathrm{v1}}(L)<0$ persists as $L\to\infty$ in $d=3$. & Exact IBP gives $S_{\mathrm{v1}}(\infty)=(4I_1^{(3)}-1)/6\approx +0.001821>0$; sign flips at $L_*(3)=42$. & Thm.~\ref{thm:lattice-sums-ir}(b) (exact $d=3$ sign flip $L_*(3)=42$). \\
+Table~1 (v1/v2) & Used $\tildeI\approx 0.0412$ in $d=3$ text/table mismatch; $\mathrm{SU}(3)$ $\beta=6$ scale for $\mathrm{SU}(2)$. & Exact $d=3$ limit is $\tildeI(\infty)=\frac{1}{2}I_1^{(3)}(\infty)-\frac{1}{12}\approx 0.043032$; phenomenological claim withdrawn. & Exact rational tables; zero continuum phenomenology claimed. \\
+\bottomrule
+\end{tabular}
+\caption{Complete Version~1 retraction and Version~2 replacement ledger for \texttt{ARR-2026-0PJHG1P2B09S2SXM}.}
+\label{tab:retraction}
+\end{table}
+
+\subsection{Epistemic Scope and Formalization Boundary}
+\label{sec:scope}
+
+To prevent any ambiguity between machine-checked algebra, rigorous finite-volume analysis, and open problems in constructive quantum field theory~\cite{JaffeWitten2006}, Table~\ref{tab:scope} delineates the exact verification and mathematical boundaries of this paper.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.85cm}
+  >{\raggedright\arraybackslash}p{5.70cm}
+  >{\raggedright\arraybackslash}p{5.55cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{What Is Proved Here} & \textbf{Explicitly Outside Scope / Open} \\
+\midrule
+Lean~4.36.0 (Zero-Mathlib, 45 theorems) & Popoviciu even/odd bounds \& witnesses; $L=2$ collapse, checkerboard kernel, link symmetry/injectivity, $\Plink$ involution; $\su(2)$ Lie/Casimir/cubic traces; dipole \& plane-wave identities; Schur convexity, horizon Hessian, Jacobi cancellation; $S_{\mathrm{v1}}$/IBP/IR exponents; all RGZ pole, residue, and $2\times 2$ OS Hankel determinant theorems. & Continuous Lebesgue integrals, Brascamp--Lieb/Pr\'ekopa measure theory, infinite-volume limits, and Watson integral transcendental evaluation (proved analytically in manuscript). \\
+Zero-Float Python (7 suites, 8/8 \texttt{pytest}) & Exact symbolic $\Mlink,\Msym$ matrices ($L=2,3,4$); exact $\det'$ parity/negation witnesses; exact symbolic dipole \& $A_\perp$-free plane-wave forms; exact nonlinear $\Hlink$ convexity/coercivity; exact $L=3,d=2$ rational $O(g^4)$ shift $23/11664$; exact RGZ Hankel/double-pole limits; 25-digit SymPy verification of $L_*(3)=42$. & High-$L$ Monte Carlo sampling of full Wilson lattice Yang--Mills; non-perturbative continuum RG flows. \\
+Manuscript Finite-Volume Analysis & Unconditional finite-volume bounds for $\Mlink$, $\Omegalink$, $\Hlink$, and log-concave GZ/RGZ lattice measures ($L\ge 3, d\ge 2, N_c\ge 2$); deterministic $d=2$ uniform bound for \emph{all} measures supported on $\Omegalink$ (including Wilson Yang--Mills); exact $O(g^4)$ shift and universal RGZ OS-positivity violation. & Volume-uniform bound on $D(0)$ for unregularized ($m_A=0,\gamma=0$) quadratic GZ in $d\ge 3$; continuum limit ($a\to 0$, $\Lambda_{\mathrm{QCD}}$); physical gauge-invariant glueball mass gap; Clay Millennium Yang--Mills problem~\cite{JaffeWitten2006}. \\
+\bottomrule
+\end{tabular}
+\caption{Scope and formalization boundary separating proved finite-volume lattice theorems from open continuum Yang--Mills questions.}
+\label{tab:scope}
+\end{table}
+
+%=============================================================================
+\section{Operator Taxonomy, Link-Difference FP Geometry, and Parity}
+\label{sec:operators}
+%=============================================================================
+
+\subsection{Lattice Conventions and Three Faddeev--Popov Discretizations}
+
+Fix dimension $d\ge 2$, lattice extent $L\ge 2$, periodic torus $\Lambda=(\Z/L\Z)^d$ of cardinality $N=L^d$, dual lattice $\Lambda^*=\{q\in\frac{2\pi}{L}\{0,\dots,L-1\}^d\}$, and gauge group $\mathrm{SU}(N_c)$ ($N_c\ge 2$, $D_G=N_c^2-1$). Let $\{T^a\}_{a=1}^{D_G}$ be Hermitian generators of $\su(N_c)$ normalized by $\Tr(T^a T^b)=\frac{1}{2}\delta^{ab}$ with $[T^a,T^b]=i f^{abc}T^c$, where $f^{abc}$ are real, totally antisymmetric, and satisfy $\sum_{b,c} f^{abc} f^{dbc} = N_c \delta^{ad}$. For $X=\sum_a X^a T^a\in\su(N_c)$, we write $\|X\|_2^2:=\sum_a (X^a)^2 = 2\Tr(X^2)$ and define the real antisymmetric adjoint matrix $[\ad(X)]_{ac}:=\sum_b f^{abc} X^b$.
+
+The forward, backward, and symmetric site difference operators act on scalar or color-valued fields by
+\begin{align*}
+  (\dhat_\mu^+ \psi)(x) &= \psi(x+\hat\mu)-\psi(x), \qquad
+  (\dhat_\mu^- \psi)(x) = \psi(x)-\psi(x-\hat\mu), \\
+  (\dhat_\mu^{\mathrm{sym}}\psi)(x) &= \tfrac{1}{2}\bigl(\psi(x+\hat\mu)-\psi(x-\hat\mu)\bigr),
+\end{align*}
+and the discrete Laplacian is $(-\hat\Delta \psi)(x) = \sum_{\mu=1}^d (2\psi(x)-\psi(x+\hat\mu)-\psi(x-\hat\mu))$ with eigenvalues $\qhat^2 = \sum_{\mu=1}^d \qhat_\mu^2$, $\qhat_\mu^2 := 4\sin^2(q_\mu/2)$. Let $V_0\subset \ell^2(\Lambda)\otimes\su(N_c)$ denote the $D_G$-dimensional space of spatially constant color fields, and $V_0^\perp=\{\psi:\sum_{x\in\Lambda}\psi(x)=0\}$ its orthogonal complement of dimension $(N-1)D_G$.
+
+\begin{definition}[Lattice Landau Hyperplane and Zero-Mode Decomposition]
+A link-valued gauge field $A=\{A_\mu^a(x)\}\in \R^{d N D_G}$ lies in the \emph{lattice Landau hyperplane} $\mathcal{A}_T$ if
+\begin{equation}\label{eq:landau-hyperplane}
+  (\dhat^- \cdot A)^b(x) := \sum_{\mu=1}^d \bigl(A_\mu^b(x) - A_\mu^b(x-\hat\mu)\bigr) = 0 \qquad \forall x\in\Lambda,\; b\in\{1,\dots,D_G\}.
+\end{equation}
+We decompose $\mathcal{A}_T = \mathcal{A}_0 \oplus \mathcal{A}_\perp$ orthogonally into $K:=d D_G$ zero modes $s_\mu^b := \frac{1}{\sqrt{N}}\sum_{x\in\Lambda} A_\mu^b(x)$ and $(d-1)(N-1)D_G$ nonzero-momentum transverse modes $A_\perp$ satisfying $\sum_x (A_\perp)_\mu^b(x)=0$. In Fourier space $\tilde A_\mu^b(k)=\frac{1}{\sqrt{N}}\sum_x e^{-i k\cdot x} A_\mu^b(x)$, condition~\eqref{eq:landau-hyperplane} reads $\sum_\mu (1-e^{-i k_\mu})\tilde A_\mu^b(k)=0$, and the gluon propagator is
+\begin{equation}\label{eq:propagator-def}
+  D(k) := \frac{1}{(d-1)D_G}\,\mathbb{E}_\mu\!\left[\sum_{\mu=1}^d \sum_{a=1}^{D_G} |\tilde A_\mu^a(k)|^2\right], \qquad
+  D(0) = \frac{1}{(d-1)D_G}\,\mathbb{E}_\mu\!\bigl[\|s\|_2^2\bigr].
+\end{equation}
+\end{definition}
+
+Three candidate lattice Faddeev--Popov operators $M(A) = M_0 + W(A)$ ($M_0 = -\hat\Delta\otimes\mathbf{1}$) arise:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{v1 Forward-difference operator} $\Mvone(A) = -\dhat_\mu^-(\delta^{ac}\dhat_\mu^+ + g f^{abc} A_\mu^b\,\cdot\,)$ (non-symmetric, as already diagnosed in v1 Section~3.5).
+  \item \textbf{v1/v2 Site-midpoint operator} $\Msym(A)$:
+  \begin{equation}\label{eq:Msym}
+    (\Msym(A)\psi)^a(x) = (-\hat\Delta \psi^a)(x) - \frac{g}{2}\sum_{\mu=1}^d f^{abc}\Bigl(A_\mu^b(x)(\dhat_\mu^{\mathrm{sym}}\psi^c)(x) + \dhat_\mu^{\mathrm{sym}}(A_\mu^b \psi^c)(x)\Bigr).
+  \end{equation}
+  \item \textbf{Canonical lattice link-difference operator} $\Mlink(A)$ (the linearized second variation of the lattice Landau functional $F_U[g]=-\sum_{x,\mu}\operatorname{Re}\Tr U_\mu^g(x)$~\cite{Zwanziger1994,CucchieriMendes2008}):
+  \begin{equation}\label{eq:Mlink}
+    (\Mlink(A)\psi)^a(x) = (-\hat\Delta\psi^a)(x) + \frac{g}{2}\sum_{\mu=1}^d f^{abc}\Bigl(A_\mu^b(x)\psi^c(x+\hat\mu) - A_\mu^b(x-\hat\mu)\psi^c(x-\hat\mu)\Bigr),
+  \end{equation}
+  with quadratic form
+  \begin{equation}\label{eq:Mlink-qform}
+    \langle \psi, \Mlink(A)\psi\rangle = \sum_{x\in\Lambda}\sum_{\mu=1}^d \|\psi(x+\hat\mu)-\psi(x)\|_2^2 + g\sum_{x\in\Lambda}\sum_{\mu=1}^d f^{abc} A_\mu^b(x)\,\psi^a(x)\,\psi^c(x+\hat\mu).
+  \end{equation}
+\end{enumerate}
+
+\subsection{Obstructions for \texorpdfstring{$\Msym$}{M\string^sym} and Exact Refutation of Version 1 Lemma 10}
+
+\begin{theorem}[Collapse, Checkerboard Kernel, and Parity Obstructions]
+\label{thm:v1-sym-obstructions}
+Let $d\ge 2$, $N_c\ge 2$, and $g>0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{$L=2$ total collapse of $\Msym$:} On $(\Z/2\Z)^d$, $x+\hat\mu\equiv x-\hat\mu\pmod 2$ for every $x,\mu$, so $\dhat_\mu^{\mathrm{sym}}\equiv 0$ identically. Hence $\Msym(A)=M_0\succ 0$ for all $A\in\mathcal{A}_T$, $\Omegasym=\mathcal{A}_T$, $V_{\mathrm{eff}}(s)$ is constant on $\R^K$, $Z=+\infty$, and $D(0)=+\infty$. This refutes Version~1 Theorem~5 (``all $L\ge 2$'') and Lemma~17.
+  \item \textbf{Even-$L\ge 4$ staggered checkerboard kernel of $\Wsym$:} For every even $L=2m\ge 4$ and every nonzero $c\in\su(N_c)$, the staggered transverse field
+  \[
+    B_1^a(x) = (-1)^{x_1+x_2} c^a, \qquad B_2^a(x) = -(-1)^{x_1+x_2} c^a, \qquad B_\mu^a(x)=0\;(\mu\ge 3)
+  \]
+  satisfies $\dhat^-\cdot B=0$ and $B_\mu^a(x)+B_\mu^a(x\pm\hat\mu)=0$ on every link, whence $\Wsym(B)=0$ identically on $\ell^2(\Lambda)\otimes\su(N_c)$. Consequently, for every even $L\ge 4$, $A\mapsto -\ln\det'\Msym(A)$ is \emph{not} strictly convex on $\Omegasym$ (refuting Version~1 Lemma~6) and $\Omegasym$ is \emph{unbounded} along $\R\cdot B$.
+  \item \textbf{Refutation of $\det' M(A)=\det' M(-A)$ for $A_\perp\neq 0$ (Version~1 Lemma~10):} The map $X\mapsto -X$ is not a Lie-algebra automorphism of $\su(N_c)$ for any $N_c\ge 2$ (in $\su(2)$, $[-e_1,-e_2]=e_3\neq -[e_1,e_2]$). On $L=3,d=2,\mathrm{SU}(2)$ with the transverse field $A_1^3(x)=\frac{1}{3}$, $A_2^1(x)=\frac{1}{2}\cos(2\pi x_1/3)$, $A_2^2(x)=\frac{1}{2}\sin(2\pi x_1/3)$ (all other components $0$, $g=1$), both $\Mlink$ and $\Msym$ satisfy $\det' M(A)\neq \det' M(-A)$; specifically for $\Mlink$,
+  \begin{align*}
+    \Tr_{V_0^\perp}\!\bigl[(M_0^{-1}\Wlink(A))^3\bigr] &= -\frac{\sqrt{3}}{1152} \neq 0, \\
+    \det'\Mlink(A) - \det'\Mlink(-A) &= -\frac{336859869438609384141\sqrt{3}}{536870912} \neq 0.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) On $\Z/2\Z$, $(x+1)\bmod 2 = (x-1)\bmod 2$, so $\dhat_\mu^{\mathrm{sym}} f(x) = \frac{1}{2}(f(x+\hat\mu)-f(x-\hat\mu)) = 0$ for every function $f$. Thus $\Wsym(A)=0$ in~\eqref{eq:Msym}, leaving $V(s,A_\perp)=\frac{1}{2}\langle A_\perp,(-\hat\Delta)A_\perp\rangle - \ln\det' M_0$ independent of $s\in\R^K$, so $\int_{\R^K} e^{-V_{\mathrm{eff}}(s)}ds = +\infty$.
+
+(b) Expand~\eqref{eq:Msym} as $(\Wsym(B)\psi)^a(x) = -\frac{g}{4}\sum_\mu f^{abc}[(B_\mu^b(x)+B_\mu^b(x+\hat\mu))\psi^c(x+\hat\mu) - (B_\mu^b(x)+B_\mu^b(x-\hat\mu))\psi^c(x-\hat\mu)]$. Because $L=2m$ is even, $(-1)^{((x_1\pm 1)\bmod L)+x_2} = -(-1)^{x_1+x_2}$ and $(-1)^{x_1+((x_2\pm 1)\bmod L)} = -(-1)^{x_1+x_2}$, so every link sum $B_\mu^b(x)+B_\mu^b(x\pm\hat\mu)$ vanishes identically. Transversality holds because $(B_1(x)-B_1(x-\hat 1)) + (B_2(x)-B_2(x-\hat 2)) = 2B_1(x) + 2B_2(x) = 0$. Therefore $\Msym(A+tB)=\Msym(A)$ for all $t\in\R$, proving both failure of strict convexity and unboundedness of $\Omegasym$.
+
+(c) For $N_c\ge 2$, any embedded $\su(2)$ triple satisfies $[-e_1,-e_2]=e_3\neq -e_3 = -[e_1,e_2]$, ruling out any color-only orthogonal similarity $U \ad(X) U^T = \ad(-X)$. For the explicit $L=3,d=2,\mathrm{SU}(2)$ field $A$, $\dhat^-\cdot A = 0$ holds immediately since $A_1$ is constant and $A_2$ depends only on $x_1$. Exact matrix evaluation on the $24$-dimensional subspace $V_0^\perp$ (verified symbolically with zero floats in Suite~2 of~\cite{Eriksson2026Repo}) gives $\Tr[(M_0^{-1}\Wlink(A))^3]=-\sqrt{3}/1152\neq 0$; because $\Tr((-Z)^3)=-\Tr(Z^3)$, $\det'(M_0+W)$ and $\det'(M_0-W)$ necessarily differ, with the exact algebraic difference stated above.
+\end{proof}
+
+\subsection{Exact Structural Restoration via the Link-Difference Operator \texorpdfstring{$\Mlink(A)$}{M\string^link(A)}}
+
+\begin{theorem}[Symmetry, Injectivity, Strict Convexity, and Link-Shifted Parity for $\Mlink$]
+\label{thm:Mlink-structure}
+For every $L\ge 3$, $d\ge 2$, $N_c\ge 2$, and $g>0$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Real symmetry and constant annihilation:} $\Mlink(A)$ is real symmetric on all of $\ell^2(\Lambda)\otimes\su(N_c)$ for every $A\in\R^{dND_G}$. For every $A\in\mathcal{A}_T$, $\Mlink(A)V_0=\{0\}$, so $\Mlink(A)$ maps $V_0^\perp\to V_0^\perp$ self-adjointly.
+  \item \textbf{Strict injectivity and strict convexity (odd and even $L\ge 3$):} The linear map $B\mapsto \Wlink(B)|_{V_0^\perp}$ is strictly injective on $\mathcal{A}_T$. In particular, on the $L=4,d=2,\mathrm{SU}(2)$ checkerboard mode of Theorem~\ref{thm:v1-sym-obstructions}(b) ($c=e_3$, $g=1$), $\|\Wlink(B)\|_F^2=32>0$. Consequently, the first Gribov region
+  \[
+    \Omegalink := \bigl\{A\in\mathcal{A}_T : \Mlink(A)|_{V_0^\perp} \succ 0\bigr\}
+  \]
+  is open and convex, and $A\mapsto -\ln\det'\Mlink(A)$ is \emph{strictly convex} on $\Omegalink$.
+  \item \textbf{Exact link-shifted parity and marginal evenness:} Define the orthogonal involution $(\Plink A)_\mu^b(x) := -A_\mu^b(-x-\hat\mu)$ on $\R^{dND_G}$ and $(P\psi)^a(x):=\psi^a(-x)$ on $\ell^2(\Lambda)\otimes\su(N_c)$. Then $\Plink(\mathcal{A}_T)=\mathcal{A}_T$, $\Plink$ commutes with $-\hat\Delta$, $\Plink$ negates the zero mode ($\Plink(s,A_\perp)=(-s,\Plink^\perp A_\perp)$), and
+  \begin{equation}\label{eq:Plink-intertwining}
+    P\,\Mlink(A)\,P^T = \Mlink(\Plink A) \qquad \forall A\in\mathcal{A}_T.
+  \end{equation}
+  Hence $\det'\Mlink(\Plink A)=\det'\Mlink(A)$ identically, $\Plink(\Omegalink)=\Omegalink$, and any Pr\'ekopa marginal potential $V_{\mathrm{eff}}(s)$ obtained by integrating $A_\perp$ over $\Omegalink$ is strictly convex and \emph{strictly even}, $V_{\mathrm{eff}}(-s)=V_{\mathrm{eff}}(s)$, with unique global minimum at $s=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In~\eqref{eq:Mlink}, the off-diagonal block connecting site $x$ to $x+\hat\mu$ is $[\Wlink(A)]_{(x,a),(x+\hat\mu,c)} = \frac{g}{2}\sum_b f^{abc}A_\mu^b(x)$, while the transposed block connecting $x+\hat\mu$ to $x$ is $-\frac{g}{2}\sum_b f^{cba} A_\mu^b(x) = +\frac{g}{2}\sum_b f^{abc} A_\mu^b(x)$ by antisymmetry $f^{cba}=-f^{abc}$. For a spatially constant $\psi^c(x)\equiv u^c$, $-\hat\Delta u = 0$ and $(\Wlink(A)u)^a(x) = \frac{g}{2}\sum_b f^{abc}(\dhat^-\cdot A)^b(x)\,u^c = 0$ by~\eqref{eq:landau-hyperplane}.
+
+(b) Suppose $B\in\mathcal{A}_T$ satisfies $\Wlink(B)|_{V_0^\perp}=0$. By (a), $\Wlink(B)$ is symmetric and vanishes on $V_0$, hence $\Wlink(B)=0$ on the entire space $\ell^2(\Lambda)\otimes\su(N_c)$. Because $L\ge 3$, for every site $x$ and direction $\mu$, $(x+\hat\mu)\bmod L \neq (x-\hat\mu)\bmod L$, so the unordered pair $\{x,x+\hat\mu\}$ belongs to the \emph{unique} directed link $(x,\mu)$. Thus the matrix block $[\Wlink(B)]_{(x,\cdot),(x+\hat\mu,\cdot)} = \frac{g}{2}\ad(B_\mu(x))$ must vanish identically for every $(x,\mu)$. Since $\su(N_c)$ is semisimple ($\ker\ad=\{0\}$), $B_\mu(x)=0$ for all $(x,\mu)$, proving strict injectivity. Because $\Mlink(A)$ is affine and symmetric, $\Omegalink$ is convex; by Bhatia's log-determinant concavity formula~\cite[Thm.~V.2.5]{Bhatia1997}, for any $A\in\Omegalink$ and $B\in\mathcal{A}_T\setminus\{0\}$,
+\begin{align*}
+  \left.\frac{d^2}{dt^2}\Bigl(-\ln\det'\Mlink(A+tB)\Bigr)\right|_{t=0}
+  &= \Tr_{V_0^\perp}\!\Bigl[\bigl(\Mlink(A)^{-1}\Wlink(B)\bigr)^2\Bigr] \\
+  &= \bigl\|\Mlink(A)^{-1/2}\Wlink(B)\Mlink(A)^{-1/2}\bigr\|_F^2 > 0,
+\end{align*}
+where strict positivity follows from $\Wlink(B)|_{V_0^\perp}\neq 0$.
+
+(c) Directly, $\Plink^2 = \mathrm{id}$ because $-(-x-\hat\mu)-\hat\mu = x$, and $|\det\Plink|=1$. Transversality is preserved:
+\[
+  (\dhat^-\cdot \Plink A)^b(x) = \sum_\mu \bigl(-A_\mu^b(-x-\hat\mu)+A_\mu^b(-x)\bigr) = (\dhat^-\cdot A)^b(-x) = 0.
+\]
+Clearly $\sum_x (\Plink A)_\mu^b(x) = -\sum_y A_\mu^b(y)$, so $\Plink$ sends $s\mapsto -s$, and $(-\hat\Delta)$ commutes with $\Plink$. For the interaction quadratic form~\eqref{eq:Mlink-qform}, substituting $y=-x-\hat\mu$ (so $-x=y+\hat\mu$) gives
+\begin{align*}
+  \langle P\psi, \Wlink(A) P\psi\rangle
+  &= g\sum_{x,\mu} f^{abc} A_\mu^b(x)\,\psi^a(-x)\,\psi^c(-x-\hat\mu) \\
+  &= g\sum_{y,\mu} f^{abc} A_\mu^b(-y-\hat\mu)\,\psi^a(y+\hat\mu)\,\psi^c(y) \\
+  &= g\sum_{y,\mu} f^{abc} \bigl(-A_\mu^b(-y-\hat\mu)\bigr)\,\psi^a(y)\,\psi^c(y+\hat\mu)
+   = \langle \psi, \Wlink(\Plink A)\psi\rangle,
+\end{align*}
+using $f^{cba}=-f^{abc}$, proving~\eqref{eq:Plink-intertwining}. Changing integration variable $A_\perp\mapsto \Plink^\perp A_\perp$ (Jacobian $1$) in $e^{-V_{\mathrm{eff}}(s)} = \int_{\{A_\perp:(s,A_\perp)\in\Omegalink\}} e^{-V(s,A_\perp)}\,dA_\perp$ immediately yields $V_{\mathrm{eff}}(-s)=V_{\mathrm{eff}}(s)$, while Pr\'ekopa's theorem~\cite{Prekopa1973} and strict convexity of $V$ (established whenever $V$ includes $-\ln\det'\Mlink$) give strict convexity of $V_{\mathrm{eff}}$ and hence unique minimum at $s=0$.
+\end{proof}
+
+\begin{remark}[Resolution of Version 1 Lemma 10 and Companion Parity]
+On the $L=3,d=2,\mathrm{SU}(2)$ witness of Theorem~\ref{thm:v1-sym-obstructions}(c), exact symbolic verification confirms $\det'\Mlink(\Plink A)-\det'\Mlink(A)=0$ identically even while $\det'\Mlink(A)-\det'\Mlink(-A)\neq 0$. Note that for pure zero modes $A=(s,0)$, $\Plink(s,0)=(-s,0)$, recovering $\det'\Mlink(s,0)=\det'\Mlink(-s,0)$ on the zero-mode slice; the error in Version~1 Lemma~10 was asserting $\det' M(A)=\det' M(-A)$ at $A_\perp\neq 0$.
+\end{remark}
+
+%=============================================================================
+\section{Sharp \texorpdfstring{$\su(N_c)$}{su(Nc)} Popoviciu Constant and Deterministic Horizon Bounds}
+\label{sec:horizon-bounds}
+%=============================================================================
+
+Every theorem in this section holds \emph{deterministically} on $\Omegalink$---without any Gaussian-kinetic approximation, perturbative expansion, or assumption on the gauge action---and therefore applies simultaneously to quadratic GZ measures, Zwanziger horizon-weighted measures, refined GZ measures, and \emph{full non-Abelian Wilson Yang--Mills theory in minimal Landau gauge}.
+
+\begin{theorem}[Sharp $\su(N_c)$ Popoviciu Adjoint-Operator Constant]
+\label{thm:popoviciu}
+For every $N_c\ge 2$ and every $X\in\su(N_c)$, the adjoint operator norm satisfies
+\begin{equation}\label{eq:popoviciu-cad}
+  \|\ad(X)\|_{\mathrm{op}} \ge \cad(N_c)\,\|X\|_2, \qquad
+  \cad(N_c)^2 := \begin{cases}
+    \dfrac{2}{N_c}, & N_c \text{ even},\\[8pt]
+    \dfrac{2 N_c}{N_c^2 - 1}, & N_c \text{ odd}.
+  \end{cases}
+\end{equation}
+Equality holds for all $X\in\su(2)$ ($\cad(2)=1$), and is attained for every $N_c\ge 3$ by the diagonal traceless generator with $\lfloor N_c/2\rfloor$ eigenvalues equal to $\lceil N_c/2\rceil$ and $\lceil N_c/2\rceil$ eigenvalues equal to $-\lfloor N_c/2\rfloor$. In particular, $\cad(3)^2=3/4$ (strictly sharper than the even-parity floor $2/3$).
+\end{theorem}
+
+\begin{proof}
+Let $\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_{N_c}$ be the real eigenvalues of $X=\sum_a X^a T^a$, so $\sum_{j=1}^{N_c}\lambda_j=0$ and $\sum_{j=1}^{N_c}\lambda_j^2=\Tr(X^2)=\frac{1}{2}\|X\|_2^2$. Since the eigenvalues of $\ad(X)$ are $\pm i(\lambda_j-\lambda_k)$, we have $\|\ad(X)\|_{\mathrm{op}} = \Delta := \lambda_1-\lambda_{N_c}$. If $\Delta=0$ then $X=0$ and~\eqref{eq:popoviciu-cad} is trivial; assume $\Delta>0$ and set $u_j := (\lambda_j-\lambda_{N_c})/\Delta \in [0,1]$, with $\bar u := \frac{1}{N_c}\sum_{j=1}^{N_c} u_j = -\lambda_{N_c}/\Delta$. Then
+\[
+  \frac{\|X\|_2^2}{2\Delta^2} = \sum_{j=1}^{N_c} (u_j - \bar u)^2.
+\]
+The objective $F(u)=\sum_{j=1}^{N_c}(u_j-\bar u)^2$ is convex on the hypercube $[0,1]^{N_c}$, so its global maximum is attained at an extreme point $u\in\{0,1\}^{N_c}$ (compare~\cite{Popoviciu1935,BhatiaDavis2000}). If $r\in\{0,1,\dots,N_c\}$ coordinates equal $1$ and $N_c-r$ equal $0$, then $\bar u=r/N_c$ and
+\[
+  F(u) = r\left(1-\frac{r}{N_c}\right)^2 + (N_c-r)\left(\frac{r}{N_c}\right)^2 = \frac{r(N_c-r)}{N_c}.
+\]
+Maximizing the integer product $r(N_c-r)$ over $r\in\{0,\dots,N_c\}$ gives $N_c^2/4$ for even $N_c$ (at $r=N_c/2$) and $(N_c^2-1)/4$ for odd $N_c$ (at $r=(N_c\pm 1)/2$). Dividing by $N_c$ and multiplying by $2$ yields $\frac{\|X\|_2^2}{\Delta^2}\le \cad(N_c)^{-2}$, which is~\eqref{eq:popoviciu-cad}, with equality achieved at the stated extremal spectra.
+\end{proof}
+
+\begin{theorem}[Pointwise Link Bound, Boundedness of $\Omegalink$, and Global Operator Ceiling]
+\label{thm:dipole-ceiling}
+Let $L\ge 3$, $d\ge 1$, $N_c\ge 2$, and $g>0$. For every configuration $A\in\Omegalink$ and every directed link $(x_0,\mu)\in\Lambda\times\{1,\dots,d\}$:
+\begin{equation}\label{eq:dipole-link-bound}
+  \|\ad(A_\mu(x_0))\|_{\mathrm{op}} < \frac{4d}{g}, \qquad
+  \|A_\mu(x_0)\|_2 < \frac{4d}{g\,\cad(N_c)}.
+\end{equation}
+In particular, $\Omegalink$ is strictly bounded inside an $L$-independent $\ell^\infty$ ball of radius $4d/(g\,\cad(N_c))$, and the Faddeev--Popov operator obeys the uniform global spectral sandwich
+\begin{equation}\label{eq:global-ceiling}
+  0 \prec \Mlink(A)\big|_{V_0^\perp} \prec 4d(d+1)\,\mathbf{1}_{V_0^\perp} \qquad \forall A\in\Omegalink.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $A\in\Omegalink$, a link $(x_0,\mu)$, and any two orthonormal real color vectors $u,v\in\su(N_c)$ ($\|u\|_2=\|v\|_2=1$, $\langle u,v\rangle=0$). Define the two-site dipole field $\psi\in\ell^2(\Lambda)\otimes\su(N_c)$ by $\psi(x_0)=u$, $\psi(x_0+\hat\mu)=v$, and $\psi(y)=0$ for all $y\notin\{x_0,x_0+\hat\mu\}$. Since $L\ge 3$, $x_0$ and $x_0+\hat\mu$ are distinct, $\psi$ is not spatially constant (its projection $\psi_\perp\in V_0^\perp$ is nonzero), and by Theorem~\ref{thm:Mlink-structure}(a), $\langle \psi,\Mlink(A)\psi\rangle = \langle \psi_\perp,\Mlink(A)\psi_\perp\rangle > 0$.
+
+Because $L\ge 3$, $x_0+\hat\mu\neq x_0-\hat\mu$, so $\{x_0,x_0+\hat\mu\}$ share \emph{only} the single lattice edge $(x_0,\mu)$. In~\eqref{eq:Mlink-qform}:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item The kinetic sum has $\|v-u\|_2^2=2$ on edge $(x_0,\mu)$, plus $2d-1$ edges incident to $x_0$ contributing $\|u\|_2^2=1$ each, plus $2d-1$ edges incident to $x_0+\hat\mu$ contributing $\|v\|_2^2=1$ each, totaling $2+2(2d-1)=4d$.
+  \item Every edge other than $(x_0,\mu)$ has at least one endpoint with $\psi=0$, so the interaction sum collapses to the single term $g f^{abc} A_\mu^b(x_0) u^a v^c = g\langle u,\ad(A_\mu(x_0))v\rangle$.
+\end{itemize}
+Swapping $(u,v)\leftrightarrow(v,u)$ flips the sign of the antisymmetric form $\langle u,\ad(A_\mu(x_0))v\rangle$, so positivity of both dipoles forces $4d \pm g\langle u,\ad(A_\mu(x_0))v\rangle > 0$. Because $\ad(A_\mu(x_0))$ is real antisymmetric, its singular values are attained on orthonormal pairs $(u,v)$ ($\langle u,\ad(A)u\rangle=0$ identically), yielding $\|\ad(A_\mu(x_0))\|_{\mathrm{op}} < 4d/g$. Applying Theorem~\ref{thm:popoviciu} gives the second inequality in~\eqref{eq:dipole-link-bound}.
+
+Finally, for any nonzero $\psi\in V_0^\perp$, the discrete Laplacian satisfies $\langle \psi,(-\hat\Delta)\psi\rangle \le 4d\|\psi\|_2^2$, while~\eqref{eq:dipole-link-bound} and AM--GM give
+\begin{multline*}
+  \bigl|\langle \psi,\Wlink(A)\psi\rangle\bigr|
+  \le g\sum_{x,\mu} \|\ad(A_\mu(x))\|_{\mathrm{op}}\|\psi(x)\|_2\|\psi(x+\hat\mu)\|_2 \\
+  < 4d\sum_{x,\mu}\frac{\|\psi(x)\|_2^2+\|\psi(x+\hat\mu)\|_2^2}{2}
+  = 4d^2\|\psi\|_2^2.
+\end{multline*}
+Adding the kinetic bound $4d\|\psi\|_2^2$ yields $\langle \psi,\Mlink(A)\psi\rangle < 4d(d+1)\|\psi\|_2^2$, proving~\eqref{eq:global-ceiling}.
+\end{proof}
+
+\begin{theorem}[Exact Plane-Wave $A_\perp$-Cancellation and Universal $d=2$ Propagator Bound]
+\label{thm:plane-wave-d2}
+Let $L\ge 3$, $d\ge 2$, $N_c\ge 2$, and $g>0$. For every configuration $A=(s,A_\perp)\in\Omegalink$ and every axis $\mu\in\{1,\dots,d\}$:
+\begin{equation}\label{eq:plane-wave-s-bound}
+  \|\ad(s_\mu)\|_{\mathrm{op}} < \frac{2\sqrt{N}}{g}\tan\!\left(\frac{\pi}{L}\right), \qquad
+  \|s_\mu\|_2 < \frac{2\sqrt{N}}{g\,\cad(N_c)}\tan\!\left(\frac{\pi}{L}\right).
+\end{equation}
+Consequently, for \emph{every} probability measure $\mu$ supported inside $\Omegalink$ (including full non-Abelian Wilson Yang--Mills theory in minimal Landau gauge, quadratic GZ, and Zwanziger horizon measures),
+\begin{equation}\label{eq:general-D0-horizon-bound}
+  D(0) < \frac{4d\,N\,\tan^2(\pi/L)}{(d-1)(N_c^2-1)\,\cad(N_c)^2\,g^2}.
+\end{equation}
+In particular, in dimension $d=2$ ($N=L^2$), the bound is \emph{volume-uniform} for all $L\ge 3$:
+\begin{equation}\label{eq:d2-uniform-bound}
+  D_{d=2}(0) < \frac{8\,L^2\tan^2(\pi/L)}{(N_c^2-1)\,\cad(N_c)^2\,g^2}
+  \le \frac{216}{(N_c^2-1)\,\cad(N_c)^2\,g^2}
+  \xrightarrow{L\to\infty} \frac{8\pi^2}{(N_c^2-1)\,\cad(N_c)^2\,g^2},
+\end{equation}
+giving $D_{d=2}(0) < 72/g^2$ for $\mathrm{SU}(2)$ (asymptote $8\pi^2/(3g^2)$) and $D_{d=2}(0) < 36/g^2$ for $\mathrm{SU}(3)$ (asymptote $4\pi^2/(3g^2)$), uniformly for all $L\ge 3$.
+\end{theorem}
+
+\begin{proof}
+Fix $\mu\in\{1,\dots,d\}$, set $q = \frac{2\pi}{L}\hat e_\mu\in\Lambda^*\setminus\{0\}$ (note $2q\not\equiv 0\pmod{2\pi}$ since $L\ge 3$), and take orthonormal color vectors $u,v\in\su(N_c)$. Consider the real plane-wave test field $\psi\in V_0^\perp$:
+\[
+  \psi^a(x) := \sqrt{\frac{2}{N}}\Bigl(u^a\cos(q\cdot x) + v^a\sin(q\cdot x)\Bigr).
+\]
+Its norm squared is $\|\psi\|_2^2 = \frac{2}{N}\sum_x(\cos^2(q\cdot x)+\sin^2(q\cdot x))=2$, and its kinetic form is $\langle\psi,(-\hat\Delta)\psi\rangle = 2\qhat^2 = 8\sin^2(\pi/L)$. In the interaction sum~\eqref{eq:Mlink-qform}, antisymmetry $f^{abc}=-f^{cba}$ annihilates the symmetric terms $u^a u^c$ and $v^a v^c$, leaving
+\begin{align*}
+  f^{abc}\psi^a(x)\psi^c(x+\hat\nu)
+  &= \frac{2}{N} f^{abc} u^a v^c \Bigl(\cos(q\cdot x)\sin(q\cdot x + q_\nu) - \sin(q\cdot x)\cos(q\cdot x + q_\nu)\Bigr) \\
+  &= \frac{2}{N} f^{abc} u^a v^c \sin(q_\nu),
+\end{align*}
+which is \emph{identically independent of $x$}. Summing over $x\in\Lambda$ therefore annihilates every nonzero-momentum mode $A_\perp$ identically (since $\sum_x (A_\perp)_\nu^b(x)=0$), and since $q_\nu=0$ for $\nu\neq\mu$ and $q_\mu=2\pi/L$, we obtain
+\[
+  \langle \psi,\Mlink(A)\psi\rangle = 8\sin^2\!\left(\frac{\pi}{L}\right) + \frac{2g}{\sqrt{N}}\sin\!\left(\frac{2\pi}{L}\right)\langle u,\ad(s_\mu)v\rangle > 0.
+\]
+Swapping $(u,v)\leftrightarrow(v,u)$ and using $\frac{4\sin^2(\pi/L)}{\sin(2\pi/L)} = 2\tan(\pi/L)$ yields $|\langle u,\ad(s_\mu)v\rangle| < \frac{2\sqrt{N}}{g}\tan(\pi/L)$, hence~\eqref{eq:plane-wave-s-bound} by Theorem~\ref{thm:popoviciu}. Summing $\|s_\mu\|_2^2$ over $\mu=1,\dots,d$ and dividing by $(d-1)(N_c^2-1)$ gives~\eqref{eq:general-D0-horizon-bound}. In $d=2$, $x\mapsto \tan(x)/x$ is strictly increasing on $(0,\pi/2)$, so $L\tan(\pi/L)=\pi\frac{\tan(\pi/L)}{\pi/L}$ decreases strictly for $L\ge 3$ from $3\sqrt{3}$ (square $27$) to $\pi$, yielding~\eqref{eq:d2-uniform-bound}.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_operator_and_horizon_bounds.pdf}
+  \caption{(a)~Sharp $\su(N_c)$ Popoviciu adjoint constant $\cad(N_c)^2$ (Theorem~\ref{thm:popoviciu}) comparing even and sharpened odd branches. (b)~Universal deterministic $d=2$ zero-momentum propagator ceiling $g^2 D_{d=2}(0)$ on $\Omegalink$ (Theorem~\ref{thm:plane-wave-d2}), valid for every probability measure supported inside the first Gribov region.}
+  \label{fig:horizon-bounds}
+\end{figure}
+
+%=============================================================================
+\section{Zwanziger Horizon Convexity, Coercivity, and Brascamp--Lieb Bounds}
+\label{sec:zwanziger-bl}
+%=============================================================================
+
+We now construct the exact lattice link-horizon functional $\Hlink(A)$ compatible with $\Mlink(A)$ and establish non-perturbative propagator inequalities for the general log-concave Gribov--Zwanziger family.
+
+\begin{definition}[Lattice Link-Horizon Functional]
+For each link $(y,\mu)\in\Lambda\times\{1,\dots,d\}$ and color $a\in\{1,\dots,D_G\}$, define the vector $L_{\mu,a,y}(A)\in V_0^\perp\otimes\su(N_c)$ by
+\begin{equation}\label{eq:horizon-vector}
+  \bigl[L_{\mu,a,y}(A)\bigr]^c(x) := g \sum_{b=1}^{D_G} f^{abc} A_\mu^b(y)\,\bigl(\delta_{x,y+\hat\mu} - \delta_{x,y}\bigr).
+\end{equation}
+Note that $\sum_{x\in\Lambda}[L_{\mu,a,y}(A)]^c(x)=0$ identically for all $A$ (including pure zero modes), and $L_{\mu,a,y}(A)$ is linear in $A$. The \emph{lattice link-horizon functional} on $\Omegalink$ is
+\begin{equation}\label{eq:Hlink}
+  \Hlink(A) := \sum_{y\in\Lambda}\sum_{\mu=1}^d \sum_{a=1}^{D_G}
+  \Bigl\langle L_{\mu,a,y}(A),\, \bigl(\Mlink(A)\big|_{V_0^\perp}\bigr)^{-1} L_{\mu,a,y}(A) \Bigr\rangle.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Global Convexity, Quadratic Coercivity, and Weak-Field Limit of $\Hlink$]
+\label{thm:horizon-properties}
+For every $L\ge 3$, $d\ge 2$, $N_c\ge 2$, and $g>0$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Global convexity and exact Hessian:} $\Hlink(A)\ge 0$ is smooth, $\Plink$-invariant ($\Hlink(\Plink A)=\Hlink(A)$), and globally convex on $\Omegalink$, with second directional derivative along any $B\in\mathcal{A}_T$:
+\begin{multline}\label{eq:Hlink-hessian}
+  D^2 \Hlink(A)[B,B] = 2\sum_{y,\mu,a}\Bigl\|(\Mlink(A))^{-1/2}\bigl(L_{\mu,a,y}(B) \\
+  - \Wlink(B)(\Mlink(A))^{-1}L_{\mu,a,y}(A)\bigr)\Bigr\|_2^2 \ge 0.
+\end{multline}
+  \item \textbf{Non-perturbative, volume-uniform global quadratic coercivity:} On all of $\Omegalink$,
+  \begin{equation}\label{eq:Hlink-coercive}
+    \Hlink(A) \ge \frac{g^2 N_c}{2d(d+1)}\sum_{x\in\Lambda}\sum_{\mu=1}^d \|A_\mu(x)\|_2^2
+    = \frac{g^2 N_c}{2d(d+1)}\bigl(\|s\|_2^2 + \|A_\perp\|_2^2\bigr).
+  \end{equation}
+  \item \textbf{Exact weak-field quadratic form (zero IR divergence in all $d\ge 2$):} Around $A=0$,
+  \begin{equation}\label{eq:Hlink-weak}
+    \Hlink(A) = g^2 N_c\,\frac{1-1/N}{d}\sum_{x,\mu}\|A_\mu(x)\|_2^2 + O(g^3\|A\|_2^3).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $\Mlink(A)\succ 0$ on $V_0^\perp$ and both $\Mlink(A)$ and $L_{\mu,a,y}(A)$ are affine in $A$, the Schur-complement equivalence
+\[
+  \langle L_{\mu,a,y}(A),(\Mlink(A))^{-1}L_{\mu,a,y}(A)\rangle \le t \iff
+  \begin{pmatrix}\Mlink(A) & L_{\mu,a,y}(A)\\ L_{\mu,a,y}(A)^T & t\end{pmatrix} \succeq 0
+\]
+exhibits the epigraph of each summand as a convex spectrahedron, proving convexity directly. Differentiating $f(t)=\langle L(A+tB),M(A+tB)^{-1}L(A+tB)\rangle$ twice using $(M^{-1})'=-M^{-1}M'M^{-1}$ and $L''=M''=0$ gives
+\begin{align*}
+  f''(0) &= 2\langle L',M^{-1}L'\rangle - 4\langle L',M^{-1}M'M^{-1}L\rangle + 2\langle L,M^{-1}M'M^{-1}M'M^{-1}L\rangle \\
+  &= 2\|M^{-1/2}(L'-M'M^{-1}L)\|_2^2\ge 0,
+\end{align*}
+which is~\eqref{eq:Hlink-hessian}. Under $P$,
+\[
+  (P L_{\mu,a,y}(A))^c(x) = g f^{abc} A_\mu^b(y)(\delta_{-x,y+\hat\mu}-\delta_{-x,y})
+  = [L_{\mu,a,-y-\hat\mu}(\Plink A)]^c(x),
+\]
+so~\eqref{eq:Plink-intertwining} gives $\Hlink(\Plink A)=\Hlink(A)$ after reindexing $y'=-y-\hat\mu$.
+
+(b) By Theorem~\ref{thm:dipole-ceiling}, $0\prec \Mlink(A)|_{V_0^\perp}\prec 4d(d+1)\mathbf{1}$, so $(\Mlink(A))^{-1}\succ \frac{1}{4d(d+1)}\mathbf{1}$. Since $\|\delta_{y+\hat\mu}-\delta_y\|_2^2=2$ and $\sum_{a,c}(f^{abc}A_\mu^b(y))^2 = N_c\|A_\mu(y)\|_2^2$, summing over $y,\mu,a$ gives $\sum_{y,\mu,a}\|L_{\mu,a,y}(A)\|_2^2 = 2g^2 N_c \sum_{y,\mu}\|A_\mu(y)\|_2^2$, and dividing by $4d(d+1)$ yields~\eqref{eq:Hlink-coercive}.
+
+(c) Replacing $\Mlink(A)$ by $M_0=-\hat\Delta\otimes\mathbf{1}$ at leading order, the site dipole $e_{y,\mu}(x)=\delta_{x,y+\hat\mu}-\delta_{x,y}$ has Fourier transform $|\tilde e_{y,\mu}(q)|^2 = |e^{-iq_\mu}-1|^2/N = \qhat_\mu^2/N$. By cubic symmetry, $\sum_{\mu=1}^d \qhat_\mu^2 = \qhat^2$ implies $\langle e_{y,\mu},(-\hat\Delta)^{-1}e_{y,\mu}\rangle = \frac{1}{N}\sum_{q\neq 0}\frac{\qhat_\mu^2}{\qhat^2} = \frac{N-1}{dN}$, which gives~\eqref{eq:Hlink-weak} identically. (On $L=3,d=2,\mathrm{SU}(2)$ with unit zero-mode $\|s\|_2=1$, $g=1$, exact symbolic verification confirms $\Hlink_{\mathrm{weak}}=8/9$, exact nonlinear $\Hlink(A_1)=41232/46117 > 1/6$, and strict midpoint convexity gap $321598405/716381478>0$.)
+\end{proof}
+
+\begin{theorem}[Brascamp--Lieb Propagator Bounds for Log-Concave GZ and RGZ Measures]
+\label{thm:bl-bounds}
+Fix $L\ge 3$, $d\ge 2$, $N_c\ge 2$, $g>0$, $p>0$, $\gamma\ge 0$, and $m_A\ge 0$, and consider the probability measure on $\Omegalink\subset\mathcal{A}_T$:
+\begin{equation}\label{eq:general-GZ-measure}
+  d\mu_{p,\gamma,m_A}(A) := \frac{1}{Z}\,(\det'\Mlink(A))^p \exp\!\Bigl(-\frac{1}{2}\langle A,(-\hat\Delta+m_A^2)A\rangle - \gamma\,\Hlink(A)\Bigr)\,\mathbf{1}_{\Omegalink}(A)\,dA.
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Well-posedness, strict log-concavity, and zero mean:} Because $\Omegalink$ is bounded (Theorem~\ref{thm:dipole-ceiling}), $0<Z<\infty$ for all $p>0,\gamma\ge 0,m_A\ge 0$. The measure $\mu_{p,\gamma,m_A}$ is strictly log-concave on $\Omegalink$, and $\mathbb{E}[\tilde A_\mu^a(k)]=0$ for every $k\in\Lambda^*$.
+  \item \textbf{Nonzero-momentum IR suppression ($m_A\ge 0$):} For every $k\in\Lambda^*\setminus\{0\}$,
+  \begin{equation}\label{eq:bl-nonzero-k}
+    D(k) \le \frac{1}{\khat^2 + m_A^2}.
+  \end{equation}
+  \item \textbf{Volume-uniform $D(0)$ bound for Refined GZ ($m_A>0$):} Whenever $m_A>0$,
+  \begin{equation}\label{eq:bl-rgz-D0}
+    D(0) \le \frac{d}{(d-1)\,m_A^2} \qquad \forall L\ge 3,\; d\ge 2,\; N_c\ge 2,\; g>0,\; \gamma\ge 0,\; p>0.
+  \end{equation}
+  \item \textbf{Canonical horizon-ensemble energy bound ($m_A=0,\gamma>0$):} If $\gamma$ is tuned so that $\mathbb{E}[\Hlink(A)] = h_0 d D_G N$ (with fixed horizon density $h_0>0$), then~\eqref{eq:Hlink-coercive} yields the volume-uniform field-variance bound
+  \begin{equation}\label{eq:canonical-horizon-energy}
+    \frac{1}{N}\sum_{x,\mu}\mathbb{E}\bigl[\|A_\mu(x)\|_2^2\bigr]
+    = \frac{d-1}{N}\sum_{k\in\Lambda^*} D(k)
+    \le \frac{2d^2(d+1)D_G h_0}{g^2 N_c}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $\Omegalink$ is bounded and open (Theorem~\ref{thm:dipole-ceiling}) and the integrand is strictly positive, bounded, and continuous on $\Omegalink$ (vanishing on $\partial\Omegalink$), $0<Z<\infty$. By Theorems~\ref{thm:Mlink-structure}(b) and~\ref{thm:horizon-properties}(a), the potential $V(A) = -p\ln\det'\Mlink(A)+\gamma\Hlink(A)+\frac{1}{2}\langle A,(-\hat\Delta+m_A^2)A\rangle$ is smooth and strictly convex on $\Omegalink$. Lattice translations $x\mapsto x+z$ leave $\mu_{p,\gamma,m_A}$ invariant and multiply $\tilde A_\mu^a(k)$ by $e^{ik\cdot z}$, forcing $\mathbb{E}[\tilde A_\mu^a(k)]=0$ for all $k\neq 0$; for $k=0$, $\Plink$-invariance (Theorems~\ref{thm:Mlink-structure}(c) and~\ref{thm:horizon-properties}(a)) sends $s\mapsto -s$, forcing $\mathbb{E}[s]=0$.
+
+(b)--(c) Because $W(A) := -p\ln\det'\Mlink(A) + \gamma\Hlink(A)$ is smooth and convex on $\Omegalink$, its Hessian satisfies $\nabla^2 V(A) \succeq (-\hat\Delta + m_A^2)\big|_{\mathcal{A}_T}$ everywhere in $\Omegalink$. To apply the Brascamp--Lieb inequality~\cite[Thm.~4.1]{BrascampLieb1976} rigorously without boundary terms, approximate $\mu_{p,\gamma,m_A}$ by the interior-exhaustion family $d\mu_\varepsilon \propto e^{-V_\varepsilon(A)}\mathbf{1}_{\Omega_\varepsilon}(A)\,dA$ on $\Omega_\varepsilon=\{A\in\mathcal{A}_T:\Mlink(A)|_{V_0^\perp}\succ\varepsilon\mathbf{1}\}$ with $V_\varepsilon(A)=V(A)-\varepsilon\ln\det'(\Mlink(A)-\varepsilon\mathbf{1})$, whose density is $C^\infty$, strictly log-concave, and vanishes to all orders needed on $\partial\Omega_\varepsilon$ with $\nabla^2 V_\varepsilon \succeq (-\hat\Delta+m_A^2)|_{\mathcal{A}_T}$. Applying Brascamp--Lieb to any centered real linear coordinate functional $\ell(A)$ and letting $\varepsilon\downarrow 0$ by dominated convergence (using boundedness of $\Omegalink$) yields $\Var(\ell(A)) \le \langle \nabla\ell, (-\hat\Delta+m_A^2)^{-1}\nabla\ell\rangle$.
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item For $k\neq 0$, summing over an orthonormal real basis of the $(d-1)D_G$-dimensional transverse fiber at momentum $k$ gives $\mathbb{E}[\sum_{\mu,a}|\tilde A_\mu^a(k)|^2] \le \frac{(d-1)D_G}{\khat^2+m_A^2}$, proving~\eqref{eq:bl-nonzero-k}.
+  \item For $k=0$ and $m_A>0$, there are $K=d D_G$ unconstrained zero-mode coordinates $s_i$, each with $\Var(s_i)\le m_A^{-2}$ (equivalently via Pr\'ekopa marginalization~\cite{Prekopa1973}, $V_{\mathrm{eff}}(s) = \frac{1}{2}m_A^2\|s\|_2^2 + W_{\mathrm{eff}}(s)$ with $W_{\mathrm{eff}}$ convex and even on $\proj_s(\Omegalink)$, so $\nabla_s^2 V_{\mathrm{eff}}\succeq m_A^2 I_K$), yielding $D(0)=\frac{1}{(d-1)D_G}\sum_{i=1}^{K}\Var(s_i)\le \frac{d}{(d-1)m_A^2}$.
+\end{itemize}
+(d) Taking the expectation of~\eqref{eq:Hlink-coercive} and substituting $\mathbb{E}[\Hlink(A)] = h_0 d D_G N$ immediately gives~\eqref{eq:canonical-horizon-energy}.
+\end{proof}
+
+\begin{remark}[Why Unregularized ($m_A=0,\gamma=0$) Quadratic GZ in $d\ge 3$ Remains Open]
+For $m_A=0,\gamma=0$ in $d\ge 3$, the kinetic Hessian $-\hat\Delta$ vanishes on $\mathcal{A}_0$, so Theorem~\ref{thm:bl-bounds}(b) bounds $D(k)\le 1/\khat^2$ for $k\neq 0$ while leaving $D(0)$ bounded only by the deterministic horizon bound~\eqref{eq:general-D0-horizon-bound} ($O(L^{d-2}/g^2)$). Proving whether the unregularized quadratic GZ measure satisfies a volume-uniform $O(1/g^2)$ bound in $d\ge 3$ requires controlling the non-perturbative marginal Hessian $V_{\mathrm{eff}}''(s)$ uniformly in $L$ without the invalid cumulant and thermodynamic-limit steps of Version~1, which we adjudicate next.
+\end{remark}
+
+%=============================================================================
+\section{Complete Analytic Adjudication of Version 1}
+\label{sec:adjudication}
+%=============================================================================
+
+\subsection{Horizon-Boundary Moment Dichotomy and Jacobi-Minor Cancellation}
+
+Version~1 Lemma~14 claimed an $L$-uniform bound on the cumulants $\kappa_n(h_i)$ of $h_i(A)=-\partial_{s_i}\ln\det' M(A) = -\Tr(M(A)^{-1}W_i)$ under the conditional fiber measure
+\[
+  \nu_0(dA_\perp)\propto \det' M(0,A_\perp)\,e^{-\frac{1}{2}\langle A_\perp,(-\hat\Delta)A_\perp\rangle}\,\mathbf{1}_{\Omega|_{s=0}}\,dA_\perp.
+\]
+The following theorem proves that Lemma~14 fails catastrophically at $p=1$ while explaining the exact algebraic mechanism that nevertheless keeps $V_{\mathrm{eff}}''(0)$ finite.
+
+\begin{theorem}[Horizon-Boundary Moment Dichotomy and Jacobi-Minor Cancellation]
+\label{thm:horizon-moments}
+Let $L\ge 3$, $d\ge 2$, $N_c\ge 2$, $p>0$, and let $\nu_{0,p}$ be the $s=0$ fiber measure of~\eqref{eq:general-GZ-measure} ($\gamma=0$).
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Boundary moment dichotomy:} Suppose $\partial\Omegalink|_{s=0}$ contains a smooth codimension-$1$ point $A_*$ at which the lowest eigenvalue $\lambda_1(A_*)=0$ of $\Mlink(0,A_*)|_{V_0^\perp}$ is \emph{simple} ($\lambda_2(A_*)>0$) with normalized eigenvector $\psi_1$ satisfying $\langle \psi_1, W_i \psi_1\rangle\neq 0$. Then for every $q>0$,
+  \begin{equation}\label{eq:moment-dichotomy}
+    \mathbb{E}_{\nu_{0,p}}\bigl[|h_i|^q\bigr] < \infty \iff q < p + 1.
+  \end{equation}
+  In particular, for the physical Faddeev--Popov weight $p=1$, $\Var_{\nu_{0,1}}(h_i) = +\infty$ identically, refuting Version~1 Lemma~14.
+  \item \textbf{Explicit simple-eigenvalue witness on $L=3,d=2,\mathrm{SU}(2)$:} Setting $A_{\mathrm{dir},1}^3(x) = v_0(x_2)$, $A_{\mathrm{dir},2}^1(x)=v_1(x_1)$, $A_{\mathrm{dir},2}^2(x)=\frac{1}{2}v_2(x_1)$ with $v_0=(1,-1,0)$, $v_1=(1,0,-1)$, $v_2=(0,1,-1)$ defines a transverse $s=0$ direction whose first horizon crossing $A_*=t_* A_{\mathrm{dir}}$ ($t_*\approx 3.590410$) has simple zero eigenvalue ($\lambda_2(A_*)\approx 0.658987>0$) and $\langle \psi_1, W_{s_1^3}\psi_1\rangle \approx -0.118289\neq 0$, verifying hypothesis~(a).
+  \item \textbf{Jacobi-minor singularity cancellation in $V_{\mathrm{eff}}''(0)$:} Although both terms in the formal covariance identity $V_{\mathrm{eff}}''(0)_{ii} = \mathbb{E}_{\nu_{0,1}}[\Tr((M^{-1}W_i)^2)] - \Var_{\nu_{0,1}}(h_i)$ diverge as $\infty - \infty$ for $p=1$, their difference is given by the smooth polynomial numerator
+  \begin{equation}\label{eq:jacobi-cancellation}
+    -\partial_{s_i}^2 \det'\Mlink(A) = \sum_{1\le n\neq m\le r}\Bigl(|\langle\psi_n,W_i\psi_m\rangle|^2 - \langle\psi_n,W_i\psi_n\rangle\langle\psi_m,W_i\psi_m\rangle\Bigr)\prod_{k\neq n,m}\lambda_k(A),
+  \end{equation}
+  in which every $1/\lambda_1^2$ singularity cancels identically, ensuring $0 < V_{\mathrm{eff}}''(0)_{ii} < \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Near a smooth point $A_*\in\partial\Omegalink|_{s=0}$ with simple $\lambda_1(A_*)=0<\lambda_2(A_*)$, analytic perturbation theory gives $\lambda_1(A_\perp) = c\,\tau + O(\tau^2)$ ($c>0$) in the inward normal distance $\tau>0$ to $\partial\Omegalink|_{s=0}$, while $\prod_{k\ge 2}\lambda_k(A_\perp)$ and the Gaussian weight remain strictly positive and smooth on a tubular neighborhood $U\times(0,\varepsilon)$ of $A_*$. Meanwhile,
+\[
+  h_i(0,A_\perp) = -\frac{\langle\psi_1,W_i\psi_1\rangle}{\lambda_1} - \sum_{k\ge 2}\frac{\langle\psi_k,W_i\psi_k\rangle}{\lambda_k} = -\frac{\langle\psi_1,W_i\psi_1\rangle}{c\,\tau} + O(1).
+\]
+Hence the local integral of $(\det'\Mlink)^p |h_i|^q$ behaves as $\int_0^\varepsilon \tau^{p-q}\,d\tau$, which diverges if and only if $q\ge p+1$. (Conversely, since $\det'\Mlink$ vanishes at least linearly on $\partial\Omegalink$ and $h_i$ is bounded by $C/\lambda_1$ while the codimension-$m_0$ strata with multiplicity $m_0\ge 2$ have $\det'\Mlink\sim \tau^{m_0}$ and are even more integrable, $\mathbb{E}_{\nu_{0,p}}[|h_i|^q]<\infty$ whenever $q<p+1$.)
+
+(b) Because $A_{\mathrm{dir},1}$ depends only on $x_2$ and $A_{\mathrm{dir},2}$ depends only on $x_1$, with zero sums along each coordinate, $A_{\mathrm{dir}}\in\mathcal{A}_\perp$ identically. Direct diagonalization of $M_0^{-1/2}(-\Wlink(A_{\mathrm{dir}}))M_0^{-1/2}$ on $V_0^\perp$ yields a strictly largest simple eigenvalue $\mu_{\max}=1/t_*$ separated from the second eigenvalue by $0.041067$, with $\lambda_2(A_*)\approx 0.658987$ and $\langle\psi_1,W_{s_1^3}\psi_1\rangle\approx -0.118289\neq 0$.
+
+(c) Differentiating $\det' M(s) = \exp(\ln\det' M(s))$ twice gives
+\[
+  \partial_{s_i}^2 \det' M = (\det' M)\bigl[(\Tr(M^{-1}W_i))^2 - \Tr((M^{-1}W_i)^2)\bigr].
+\]
+Expanding in the eigenbasis $\{\psi_n,\lambda_n\}_{n=1}^r$ of $M(0,A_\perp)$ yields
+\[
+  \Bigl(\sum_n \frac{w_{nn}}{\lambda_n}\Bigr)^2 - \sum_{n,m}\frac{|w_{nm}|^2}{\lambda_n\lambda_m}
+  = \sum_{n\neq m}\frac{w_{nn}w_{mm} - |w_{nm}|^2}{\lambda_n\lambda_m},
+\]
+where the diagonal $n=m$ terms $w_{nn}^2/\lambda_n^2$ cancel identically; multiplying by $-\det' M = -\prod_k \lambda_k$ produces~\eqref{eq:jacobi-cancellation}, which is a polynomial in $A_\perp$ and hence integrable over the bounded domain $\Omegalink|_{s=0}$.
+\end{proof}
+
+\subsection{Exact Lattice Sum Identities, \texorpdfstring{$d=3$}{d=3} Sign Flip (\texorpdfstring{$L_*(3)=42$}{L*(3)=42}), and IR Scaling}
+
+Define the three lattice momentum sums (for any fixed axis $\mu$, by cubic symmetry):
+\[
+  I_1(L) := \frac{1}{N}\sum_{q\neq 0}\frac{1}{\qhat^2}, \qquad
+  \tildeI(L) := \frac{1}{N}\sum_{q\neq 0}\frac{\sin^2 q_\mu}{(\qhat^2)^2}, \qquad
+  S_{\mathrm{v1}}(L) := \frac{1}{N}\sum_{q\neq 0}\frac{\qhat_\mu^2\cos q_\mu}{(\qhat^2)^2}.
+\]
+
+\begin{theorem}[Exact Lattice Sums, $d=3$ Sign Flip, and IR Tree Scaling]
+\label{thm:lattice-sums-ir}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Exact finite-lattice identity:} For every $L\ge 2$ and every $d\ge 1$,
+  \begin{equation}\label{eq:sv1-exact}
+    S_{\mathrm{v1}}(L) = 2\tildeI(L) - \frac{I_1(L)}{d}.
+  \end{equation}
+  In particular, at $L=3,d=2$: $I_1(3)=2/9$, $\tildeI(3)=1/36$, and $S_{\mathrm{v1}}(3)=-1/18$.
+  \item \textbf{Exact infinite-volume IBP identity and $d=3$ sign flip at $L_*(3)=42$:} In $d=2$, $\tildeI(L)=\frac{1}{4\pi}\ln L + O(1)\to +\infty$ and $S_{\mathrm{v1}}(L)\to +\infty$. For every $d\ge 3$, integration by parts on $[-\pi,\pi]^d$ yields
+  \begin{equation}\label{eq:ibp-exact}
+    \tildeI(\infty) = \frac{1}{2}I_1(\infty) - \frac{1}{4d}, \qquad
+    S_{\mathrm{v1}}(\infty) = \frac{d-1}{d}I_1(\infty) - \frac{1}{2d},
+  \end{equation}
+  where $I_1(\infty)$ is the $d$-dimensional Watson integral~\cite{Watson1939}. Thus $S_{\mathrm{v1}}(\infty)>0 \iff I_1(\infty)>\frac{1}{2(d-1)}$:
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+    \item In $d=3$, $I_1^{(3)}(\infty)\approx 0.252731010 > \frac{1}{4}$, so $\tildeI^{(3)}(\infty)\approx 0.043032172$ and $S_{\mathrm{v1}}^{(3)}(\infty) = \frac{4 I_1^{(3)}(\infty)-1}{6} \approx +0.001820673 > 0$. Consequently, the negativity reported in Version~1 Remark~18(ii) is a finite-volume artifact in $d=3$: $S_{\mathrm{v1}}(L)$ flips sign between $L=41$ ($-1.6024\times 10^{-5}$) and \textbf{$L_*(3)=42$} ($+2.7755\times 10^{-5}$).
+    \item In $d=4$, $I_1^{(4)}(\infty)\approx 0.154933390 < \frac{1}{6}$, so $\tildeI^{(4)}(\infty)\approx 0.014966695$ and $S_{\mathrm{v1}}^{(4)}(\infty) \approx -0.008799957 < 0$ persists for all $L\ge 2$.
+  \end{itemize}
+  \item \textbf{Exact IR scaling of tree-level zero-mode traces (refuting Version~1 Eq.~(14)):} Along any nonzero unit zero mode $s\in\R^K$, the $2m$-th term ($m\ge 2$) of $-\ln\det'(I+M_0^{-1}\Wlink(s,0))$ satisfies
+  \begin{equation}\label{eq:tree-ir-scaling}
+    \frac{1}{2m}\Tr_{V_0^\perp}\!\bigl[(M_0^{-1}\Wlink(s,0))^{2m}\bigr]
+    = \Theta\!\left(\frac{1}{N^m}\sum_{q\neq 0}\frac{\sin^{2m} q_1}{(\qhat^2)^{2m}}\right)
+    = \Theta\!\bigl(L^{m(2-d)}\bigr) = \Theta\!\bigl(N^{m(2/d-1)}\bigr).
+  \end{equation}
+  Since $m(d-2) < d(m-1)\iff d < 2m$, this strictly exceeds Version~1 Eq.~(14)'s claimed $O(N^{-(m-1)})$ whenever $d=2$ ($\Theta(1)$ for all $m\ge 2$), $d=3$ ($\Theta(N^{-2/3})$ for $m=2$), or $d=4$ ($\Theta(N^{-m/2})$ for all $m\ge 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) With $u=\qhat_\mu^2=4\sin^2(q_\mu/2)$, we have $\cos q_\mu = 1 - u/2$ and $\sin^2 q_\mu = u(1-u/4)$, whence $\qhat_\mu^2\cos q_\mu = u(1-u/2) = 2u(1-u/4)-u = 2\sin^2 q_\mu - \qhat_\mu^2$. Dividing by $(\qhat^2)^2$, averaging over $q\neq 0$, and using cubic symmetry $\frac{1}{N}\sum_{q\neq 0}\qhat_\mu^2/(\qhat^2)^2 = \frac{1}{dN}\sum_{q\neq 0}1/\qhat^2 = I_1(L)/d$ proves~\eqref{eq:sv1-exact}.
+
+(b) In $d=2$, $\sin^2 q_1/(\qhat^2)^2 \sim q_1^2/|q|^4$ around $q=0$, whose integral over $\frac{2\pi}{L}\le |q|\le \pi$ diverges as $\frac{1}{2\pi}\cdot\frac{1}{2}\ln L = \frac{1}{4\pi}\ln L$. For $d\ge 3$, $\partial_{q_\mu}(-\frac{1}{\qhat^2}) = \frac{2\sin q_\mu}{(\qhat^2)^2}$, so integrating by parts on $[-\pi,\pi]^d$ (the boundary terms vanish by $2\pi$-periodicity and the $q=0$ singularity is integrable since $d\ge 3$) yields
+\begin{align*}
+  \tildeI(\infty)
+  &= \frac{1}{2}\int_{[-\pi,\pi]^d}\frac{d^dq}{(2\pi)^d}\,\sin q_\mu\,\partial_{q_\mu}\!\left(-\frac{1}{\qhat^2}\right)
+   = \frac{1}{2}\int_{[-\pi,\pi]^d}\frac{d^dq}{(2\pi)^d}\,\frac{\cos q_\mu}{\qhat^2} \\
+  &= \frac{1}{2}\int_{[-\pi,\pi]^d}\frac{d^dq}{(2\pi)^d}\,\frac{1-\qhat_\mu^2/2}{\qhat^2}
+   = \frac{I_1(\infty)}{2} - \frac{1}{4d},
+\end{align*}
+using cubic symmetry $\int \frac{\qhat_\mu^2}{\qhat^2} = \frac{1}{d}$. Substituting into~\eqref{eq:sv1-exact} gives~\eqref{eq:ibp-exact}. Exact 25-digit SymPy evaluation via octahedral folding (Suite~7 of~\cite{Eriksson2026Repo}) confirms $S_{\mathrm{v1}}^{(3)}(41) = -1.6024075\times 10^{-5}<0$ and $S_{\mathrm{v1}}^{(3)}(42) = +2.7755347\times 10^{-5}>0$, pinning down $L_*(3)=42$.
+
+(c) For $s$ along axis $1$ and a single color, the zero-mode vertex~\eqref{eq:Mlink} is diagonal in momentum with eigenvalues $\pm \frac{g}{\sqrt{N}}\sin(q_1)$ times the nonzero eigenvalues of $i\ad(s_1)$. Thus the single lowest axial mode $q=(\frac{2\pi}{L},0,\dots,0)$ alone contributes $\Theta(N^{-m}(\frac{2\pi}{L})^{2m}/(\frac{2\pi}{L})^{4m}) = \Theta(L^{m(2-d)})$, while the full sum over $|q|\ge 2\pi/L$ is dominated by the IR shell $|q|\sim 1/L$ whenever $2m>d$, establishing~\eqref{eq:tree-ir-scaling}.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$O(g^4)$}{O(g\string^4)} Two-Loop Fluctuation Curvature Shift}
+
+Version~1 Theorem~5 asserted that integrating out $A_\perp$ produces an $O(N^{-1})$ correction to $V_{\mathrm{eff}}(s)$, leaving $V_{\mathrm{eff}}''(0) = m_0^2(L) + O(N^{-1}) = g^2 N_c \tildeI(\infty) + o(1)$. We now compute the exact $O(g^4)$ fluctuation shift in closed form and prove it does \emph{not} vanish as $N\to\infty$.
+
+\begin{theorem}[Exact $O(g^4)$ Two-Loop Fluctuation Curvature Shift]
+\label{thm:two-loop-g4}
+For the quadratic Gribov--Zwanziger measure~\eqref{eq:general-GZ-measure} ($p=1,\gamma=0,m_A=0$) with $\Mlink(A)$ on $(\Z/L\Z)^d$ ($L\ge 3, d\ge 2, N_c\ge 2$), the weak-coupling expansion of the marginal curvature $V_{\mathrm{eff}}''(0) = m_{\mathrm{eff}}^2(L) I_K$ is $m_{\mathrm{eff}}^2(L) = g^2 N_c \tildeI(L) + \Delta m_{\mathrm{eff},g^4}^2(L) + O(g^6)$, where the exact $O(g^4)$ fluctuation shift is
+\begin{equation}\label{eq:g4-exact-formula}
+  \Delta m_{\mathrm{eff},g^4}^2(L) = \frac{g^4 N_c^2}{N^2}\sum_{\substack{q,p\in\Lambda^*\setminus\{0\}\\ q\neq p}}
+  \left(\frac{2\sin^2 q_1}{(\qhat^2)^3\,\phat^2\,\widehat{(q-p)}^2} + \frac{\sin q_1\sin p_1}{2(\qhat^2)^2(\phat^2)^2\widehat{(q-p)}^2}\right) K(q,p),
+\end{equation}
+with the exact nonnegative closed-form transverse vertex kernel
+\begin{equation}\label{eq:Kqp-closed}
+  K(q,p) := \sum_{\mu=1}^d \sin^2\!\left(\frac{q_\mu+p_\mu}{2}\right) - \frac{(\phat^2-\qhat^2)^2}{4\,\widehat{(q-p)}^2} \ge 0.
+\end{equation}
+Furthermore:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Exact rational witness ($L=3,d=2,\mathrm{SU}(2)$):} $\Delta m_{\mathrm{eff},g^4}^2(3)/g^4 = \frac{11}{5832} + \frac{1}{11664} = \frac{23}{11664} > 0$, verified identically in both position space and Fourier space.
+  \item \textbf{Infrared power counting ($2d-6$) and refutation of Version~1 Theorem~5:} As $L\to\infty$, $\Delta m_{\mathrm{eff},g^4}^2(L)$ diverges as $\Theta(L^2)$ in $d=2$, diverges logarithmically as $\Theta(\ln L)$ in $d=3$, and converges in $d=4$ to a strictly positive $O(1)$-in-$N$ limit $c_4 N_c^2 g^4 > 0$ (not $O(N^{-1})$), refuting Version~1's exact thermodynamic-limit formula for fixed $g>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $M_0^{-1}\Wlink(s,A_\perp) = X + Y$ with $X = s_i X_1$ ($X_1 = M_0^{-1}W_{s_i}$, preserving momentum $q$) and $Y = M_0^{-1}\Wlink(0,A_\perp)$ (shifting momentum by $k=q-p\neq 0$). Since $A_\perp$ is centered Gaussian with covariance $(-\hat\Delta)^{-1}P_T(k)$ (up to exponentially small $O(e^{-c/g^2})$ boundary truncation on $\Omegalink$, which vanishes to all perturbative orders in $g$), expanding $\ln\det'(I+X+Y) = -\frac{1}{2}\Tr(X^2) - \frac{1}{2}\Tr(Y^2) + \Tr(XY^2) - \Tr(X^2 Y^2) - \frac{1}{2}\Tr(XYXY) + \cdots$ (note $\Tr(X)=\Tr(Y)=\Tr(XY)=\Tr(X^2Y)=0$ by color tracelessness and momentum conservation) gives
+\begin{align*}
+  V_{\mathrm{eff}}(s)
+  &= -\ln\mathbb{E}_{A_\perp}\bigl[e^{\ln\det'(I+X+Y)}\bigr] \\
+  &= V_{\mathrm{eff}}(0) + \frac{1}{2}s_i^2\Bigl(\Tr(X_1^2) + 2\mathbb{E}_{A_\perp}[\Tr(X_1^2 Y^2)]
+     + \mathbb{E}_{A_\perp}[\Tr(X_1 Y X_1 Y)]\Bigr) + O(g^6 s_i^2, s_i^4),
+\end{align*}
+because $\frac{1}{2}\Tr(X^2)$ is deterministic and $(\Tr(XY^2))^2 = O(g^6 s_i^2)$.
+
+In Fourier space, $[\Wlink(A)]_{(q,a),(p,c)} = \frac{g}{\sqrt{N}}\sum_{\mu,b} (J_b)_{ac}\tilde A_\mu^b(q-p) V_\mu(q,p)$, where $J_b = i\ad(T^b)$ are Hermitian adjoint generators satisfying $\Tr(J_a J_b)=N_c\delta_{ab}$, $\sum_b J_b^2 = N_c I$, $\sum_b \Tr(J_{b_0}^2 J_b^2) = N_c^2$, and $\sum_b \Tr(J_{b_0}J_b J_{b_0}J_b) = \frac{1}{2}N_c^2$ (since $\sum_b J_b J_{b_0}J_b = N_c J_{b_0} + \frac{i}{2}\sum_{b,e} f^{b b_0 e}[J_e,J_b] = \frac{1}{2}N_c J_{b_0}$), and the Hermitian vertex factor is $V_\mu(q,p) := -\frac{i}{2}(e^{ip_\mu}-e^{-iq_\mu})$ (reducing to $V_\mu(q,q)=\sin q_\mu$ at $p=q$). Using the transverse Gaussian propagator $\mathbb{E}[\tilde A_\mu^b(k)\tilde A_\nu^d(-k)] = \delta^{bd} P_T(k)_{\mu\nu}/\khat^2$ with $P_T(k)_{\mu\nu}=\delta_{\mu\nu} - e_\mu(k)^* e_\nu(k)/\khat^2$ and $e_\mu(k):=1-e^{-ik_\mu}$ ($k=q-p$), the Wick contraction factor is
+\[
+  K(q,p) := \sum_{\mu,\nu} V_\mu(q,p) P_T(k)_{\mu\nu} V_\nu(q,p)^* = \|V(q,p)\|_2^2 - \frac{|\langle e(k),V(q,p)\rangle|^2}{\khat^2} \ge 0.
+\]
+Direct algebra yields $|V_\mu(q,p)|^2 = \frac{1}{4}|e^{ip_\mu}-e^{-iq_\mu}|^2 = \sin^2\!\bigl(\frac{q_\mu+p_\mu}{2}\bigr)$ and
+\[
+  e_\mu(q-p)^* V_\mu(q,p) = -\frac{i}{2}(1-e^{i(q_\mu-p_\mu)})(e^{ip_\mu}-e^{-iq_\mu}) = i(\cos q_\mu - \cos p_\mu) = \frac{i}{2}(\phat_\mu^2-\qhat_\mu^2),
+\]
+so $\langle e(k),V(q,p)\rangle = \frac{i}{2}(\phat^2-\qhat^2)$, proving~\eqref{eq:Kqp-closed} and~\eqref{eq:g4-exact-formula}.
+
+Because $K(p,q)=K(q,p)\ge 0$ and $\widehat{(p-q)}^2=\widehat{(q-p)}^2$, symmetrizing~\eqref{eq:g4-exact-formula} under $q\leftrightarrow p$ yields
+\begin{equation}\label{eq:g4-symmetrized}
+  \Delta m_{\mathrm{eff},g^4}^2(L) = \frac{g^4 N_c^2}{N^2}\sum_{\substack{q,p\neq 0\\ q\neq p}}
+  \frac{K(q,p)}{\qhat^2\,\phat^2\,\widehat{(q-p)}^2}
+  \left[\frac{3}{4}(u_q^2 + u_p^2) + \frac{1}{4}(u_q+u_p)^2\right] > 0,
+  \qquad u_q := \frac{\sin q_1}{\qhat^2},
+\end{equation}
+which is pointwise nonnegative and strictly positive on a full-measure open set of $(q,p)$. For small $q,p$, $V(q,p)\approx \frac{1}{2}(q+p)$ and $P_T(q-p)(q+p)=2P_T(q-p)q$, so $K(q,p)\sim |q|^2\sin^2\theta_{q,q-p}$, giving integrand scaling $\frac{q^2\cdot q^2}{q^6 p^2 (q-p)^2} = \frac{1}{q^2 p^2 (q-p)^2}$ with IR power count $2d-6$. Hence the double sum diverges as $\Theta(L^2)$ ($d=2$) and $\Theta(\ln L)$ ($d=3$), and converges in $d=4$ to a strictly positive finite integral $c_4 N_c^2 g^4>0$ by~\eqref{eq:g4-symmetrized} (see Figure~\ref{fig:v1-adjudication}(b)).
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_v1_adjudication_and_twoloop.pdf}
+  \caption{(a)~Exact finite-volume sign flip of $S_{\mathrm{v1}}(L)$ in $d=3$ at $L_*(3)=42$ (converging to $+0.001821$) vs.\ persistent negativity in $d=4$ (Theorem~\ref{thm:lattice-sums-ir}(b)). (b)~Non-vanishing $O(g^4)$ two-loop curvature shift $\Delta m_{\mathrm{eff},g^4}^2(L)/(g^4 N_c^2)$ across $d=2,3,4$ (Theorem~\ref{thm:two-loop-g4}), refuting Version~1's $O(N^{-1})$ thermodynamic-limit formula.}
+  \label{fig:v1-adjudication}
+\end{figure}
+
+%=============================================================================
+\section{Universal Spectral-Positivity No-Go Theorems for GZ and RGZ}
+\label{sec:positivity-nogo}
+%=============================================================================
+
+We now establish why neither a vanishing zero-momentum gluon propagator $D(0)=0$ (Gribov--Zwanziger scaling~\cite{Zwanziger2004}) nor a finite nonzero propagator $0<D(0)<\infty$ (Refined Gribov--Zwanziger decoupling~\cite{Dudal2008}) can ever establish an Osterwalder--Schrader (OS) Hilbert-space mass gap~\cite{OsterwalderSchrader1973}.
+
+Consider the general two-parameter Euclidean RGZ propagator~\cite{Stingl1986,Dudal2008} with Gribov parameter $\lambda>0$ and condensate masses $M^2,m^2\ge 0$:
+\begin{equation}\label{eq:D-RGZ}
+  D_{\mathrm{RGZ}}(p) := \frac{p^2 + M^2}{p^4 + (M^2+m^2)p^2 + \lambda^4 + M^2 m^2},
+\end{equation}
+and its zero-spatial-momentum Euclidean Schwinger function $C(t) := \int_{-\infty}^\infty \frac{dp_0}{2\pi} e^{ip_0 t} D_{\mathrm{RGZ}}(p_0,\mathbf{0})$ ($t\ge 0$). Under Osterwalder--Schrader reflection positivity, $C(t)$ must be the Laplace transform of a non-negative measure, $C(t)=\int_0^\infty e^{-\omega t}\,d\sigma(\omega)$ ($\sigma\ge 0$), which requires \emph{every} $n\times n$ Hankel matrix $H_n(\tau) := [C((j+k)\tau)]_{0\le j,k<n}$ to be positive semidefinite for all $\tau>0$ (in particular $C(t)\ge 0$ and $\det H_2(\tau)=C(0)C(2\tau)-C(\tau)^2\ge 0$).
+
+\begin{theorem}[Universal Three-Regime Spectral-Positivity No-Go Theorem for RGZ]
+\label{thm:rgz-nogo}
+For \emph{every} $\lambda>0$ and \emph{every} $M^2,m^2\ge 0$, the RGZ propagator~\eqref{eq:D-RGZ} fails Osterwalder--Schrader reflection positivity and admits no non-negative K\"all\'en--Lehmann spectral density. Specifically, writing $Q(u):=u^2-(M^2+m^2)u+(\lambda^4+M^2 m^2)$, the exact identity $Q(M^2)=\lambda^4>0$ partitions parameter space into three exhaustive positivity-violating regimes (Figure~\ref{fig:rgz-nogo}):
+\begin{enumerate}[label=(\Roman*),leftmargin=2.4em,itemsep=3pt]
+  \item \textbf{Complex-conjugate poles ($|M^2-m^2|<2\lambda^2$):} The discriminant $(M^2-m^2)^2-4\lambda^4$ is strictly negative, so $Q(u)$ has complex-conjugate roots $r_\pm=\alpha\pm i\beta$ ($\beta>0$), and $C(t)$ oscillates and takes strictly negative values for infinitely many $t>0$. In the GZ scaling limit $M=m=0$, $\int_{-\infty}^\infty C(t)\,dt = D_{\mathrm{GZ}}(0)=0$ while $C(0)>0$, directly forcing $C(t)<0$ (and identically on any finite periodic lattice of extent $L\ge 2$, $\sum_{t=0}^{L-1}C_L(t)=D_L(0)=0$ with $C_L(0)>0$ forces $\min_t C_L(t)<0$).
+  \item \textbf{Real poles with negative light-pole residue ($M^2 \le m^2 - 2\lambda^2$):} The roots $0<r_-\le r_+$ satisfy $M^2 < r_- \le r_+$. For distinct roots ($M^2 < m^2-2\lambda^2$, $\omega_\pm=\sqrt{r_\pm}$), partial fractions give $D_{\mathrm{RGZ}}(p)=\frac{R_-}{p^2+r_-}+\frac{R_+}{p^2+r_+}$ with $R_-=\frac{M^2-r_-}{r_+-r_-}<0$, $R_+=\frac{r_+-M^2}{r_+-r_-}>1$, and
+  \[
+    C(t) = \tilde R_- e^{-\omega_- t} + \tilde R_+ e^{-\omega_+ t}, \qquad
+    \tilde R_\pm := \frac{R_\pm}{2\omega_\pm}, \qquad C(0) = \frac{\omega_-\omega_+ + M^2}{2\omega_-\omega_+(\omega_-+\omega_+)} > 0.
+  \]
+  Hence $C(t)$ crosses zero uniquely at $t_* = \frac{1}{\omega_+-\omega_-}\ln\frac{\omega_-(r_+-M^2)}{\omega_+(r_--M^2)} > 0$ and satisfies $C(t)<0$ for all $t>t_*$. (At the double pole $M^2=m^2-2\lambda^2$, $r=\omega^2=m^2-\lambda^2>M^2$ and $C(t)=\frac{1}{4\omega^3}\bigl[(\omega^2+M^2)-\lambda^2\omega t\bigr]e^{-\omega t}<0$ for all $t>(\omega^2+M^2)/(\lambda^2\omega)$.)
+  \item \textbf{Real poles with positive $C(t)$ yet negative $2\times 2$ OS Hankel determinant ($M^2 \ge m^2 + 2\lambda^2$):} Here $0<r_-\le r_+ < M^2$, so $R_->1$ and $R_+<0$. Even though $C(t) > 0$ and decays exponentially for \emph{all} $t\ge 0$, the exact $2\times 2$ Osterwalder--Schrader Hankel determinant is strictly negative for every $\tau>0$:
+\begin{equation}\label{eq:os-hankel-neg}
+  \det H_2(\tau) = \det\!\begin{pmatrix} C(0) & C(\tau)\\ C(\tau) & C(2\tau)\end{pmatrix}
+  = -\frac{\lambda^4\bigl(e^{-\omega_-\tau}-e^{-\omega_+\tau}\bigr)^2}{4\omega_-\omega_+(r_+-r_-)^2} < 0
+  \quad (M^2 > m^2+2\lambda^2),
+\end{equation}
+  with exact double-pole limit $\det H_2(\tau) = -\frac{\lambda^4\tau^2}{16 r^2}e^{-2\sqrt{r}\tau} < 0$ at $M^2=m^2+2\lambda^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct expansion gives $Q(M^2) = M^4-(M^2+m^2)M^2+(\lambda^4+M^2 m^2)=\lambda^4>0$ and discriminant $\Delta_Q = (M^2+m^2)^2-4(\lambda^4+M^2 m^2) = (M^2-m^2)^2-4\lambda^4$.
+
+\emph{Regime I:} When $|M^2-m^2|<2\lambda^2$, $\Delta_Q<0$, so $Q(u)$ has complex-conjugate roots $r_\pm = \alpha\pm i\beta$ ($\beta>0$) and residue calculus yields $C(t)=2\operatorname{Re}(\tilde R e^{-\omega t})$ with $\operatorname{Im}\omega\neq 0$, which changes sign on every half-period $\pi/|\operatorname{Im}\omega|$. For the discrete sum rule on $\Z/L\Z$, if $C_L(0)>0$ and $C_L(0)+\sum_{t=1}^{L-1}C_L(t)=D_L(0)=0$, then $\sum_{t=1}^{L-1}C_L(t)=-C_L(0)<0$, so at least one $C_L(t)<0$.
+
+\emph{Regimes II \& III (distinct real poles $|M^2-m^2|>2\lambda^2$):} Since $r_-+r_+=M^2+m^2>0$ and $r_-r_+=\lambda^4+M^2 m^2>0$, both roots are strictly positive, $0<r_-<r_+$. Because $(M^2-r_-)(M^2-r_+)=Q(M^2)=\lambda^4>0$, $M^2$ cannot lie in $[r_-,r_+]$, and the residue product is universally negative:
+\[
+  R_- R_+ = \frac{(M^2-r_-)(r_+-M^2)}{(r_+-r_-)^2} = -\frac{\lambda^4}{(r_+-r_-)^2} < 0.
+\]
+Using $\int_{-\infty}^\infty \frac{dp}{2\pi}\frac{e^{ipt}}{p^2+\omega^2} = \frac{1}{2\omega}e^{-\omega|t|}$, we obtain $C(t)=\tilde R_- e^{-\omega_- t}+\tilde R_+ e^{-\omega_+ t}$ with $\tilde R_\pm = R_\pm/(2\omega_\pm)$. Computing the $2\times 2$ Hankel determinant gives the exact algebraic identity
+\begin{align*}
+  C(0)C(2\tau)-C(\tau)^2
+  &= (\tilde R_-+\tilde R_+)(\tilde R_- e^{-2\omega_-\tau}+\tilde R_+ e^{-2\omega_+\tau})
+     - (\tilde R_- e^{-\omega_-\tau}+\tilde R_+ e^{-\omega_+\tau})^2 \\
+  &= \tilde R_-\tilde R_+\bigl(e^{-\omega_-\tau}-e^{-\omega_+\tau}\bigr)^2,
+\end{align*}
+which substitutes $\tilde R_-\tilde R_+ = R_-R_+/(4\omega_-\omega_+)$ to prove~\eqref{eq:os-hankel-neg} in \emph{both} Regimes~II and~III!
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item If $M^2<m^2-2\lambda^2$, then $M^2 < \frac{M^2+m^2}{2}=\frac{r_-+r_+}{2}$, forcing $M^2<r_-<r_+$, $R_-<0$, and $R_+>1$. Moreover,
+  \[
+    \omega_-(r_+-M^2)-\omega_+(r_--M^2) = (\omega_+-\omega_-)(\omega_-\omega_+ + M^2) > 0,
+  \]
+  so $C(0) = \frac{\omega_-\omega_++M^2}{2\omega_-\omega_+(\omega_-+\omega_+)}>0$ and $\tilde R_+>|\tilde R_-|$, giving the unique positive zero crossing $t_*$ and $C(t)<0$ for all $t>t_*$.
+  \item If $M^2>m^2+2\lambda^2$, then $M^2>\frac{r_-+r_+}{2}$, forcing $r_-<r_+<M^2$, $R_->1$, and $R_+<0$. Since $\omega_-<\omega_+$ and $R_-+R_+=1$, we have $\tilde R_-+\tilde R_+ > (R_-+R_+)/(2\omega_+)>0$, and hence $C(t)\ge (\tilde R_-+\tilde R_+)e^{-\omega_+ t}>0$ for all $t\ge 0$, yet~\eqref{eq:os-hankel-neg} proves $\det H_2(\tau)<0$ for every $\tau>0$.
+\end{itemize}
+Finally, taking $\omega_+\to\omega_-=\sqrt{r}$ in~\eqref{eq:os-hankel-neg} using $r_+-r_-=(\omega_+-\omega_-)(\omega_++\omega_-)\sim 2\sqrt{r}(\omega_+-\omega_-)$ and $e^{-\omega_-\tau}-e^{-\omega_+\tau}\sim \tau(\omega_+-\omega_-)e^{-\sqrt{r}\tau}$ gives the exact double-pole limit $-\frac{\lambda^4\tau^2}{16r^2}e^{-2\sqrt{r}\tau}<0$ (verified directly via SymPy limit in Suite~6 of~\cite{Eriksson2026Repo}).
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_rgz_spectral_positivity_nogo.pdf}
+  \caption{(a)~Universal RGZ spectral-positivity no-go phase diagram for $\lambda>0$ (Theorem~\ref{thm:rgz-nogo}), partitioned by $|M^2-m^2|=2\lambda^2$ into Regimes~I, II, and~III. (b)~Representative Schwinger correlators $C(t)$ across all three regimes; in Regime~III ($M^2=5,m^2=0,\lambda^4=4$), $C_{\mathrm{III}}(t)>0$ everywhere yet $20\det H_2(\tau)<0$ for all $\tau>0$.}
+  \label{fig:rgz-nogo}
+\end{figure}
+
+\begin{theorem}[Logical Independence of $D(0)$ Bounds and a Physical Mass Gap]
+\label{thm:logical-independence}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Finiteness of $D(0)$ does not imply exponential clustering (even with OS reflection positivity):} For any $\Lambda>0$, the strictly positive K\"all\'en--Lehmann spectral measure $d\sigma(\omega) = \omega e^{-\omega/\Lambda}\,d\omega$ on $(0,\infty)$ defines an Osterwalder--Schrader reflection-positive Euclidean propagator
+  \[
+    D(p) = \int_0^\infty \frac{2\omega}{p^2+\omega^2}\,\omega e^{-\omega/\Lambda}\,d\omega, \qquad
+    C(t) = \int_0^\infty e^{-\omega t}\,\omega e^{-\omega/\Lambda}\,d\omega = \frac{1}{(t+\Lambda^{-1})^2} \quad (t\ge 0),
+  \]
+  which satisfies $D(0) = 2\int_0^\infty e^{-\omega/\Lambda}\,d\omega = 2\Lambda < \infty$, yet decays only algebraically as $C(t)\sim t^{-2}$ ($t\to\infty$) with zero mass gap ($\operatorname{supp}\sigma=[0,\infty)$).
+  \item \textbf{Neither $D(0)=0$ nor $0<D(0)<\infty$ in GZ/RGZ implies an OS mass gap:} By Theorem~\ref{thm:rgz-nogo}, every GZ/RGZ propagator with $\lambda>0$ violates OS reflection positivity, so it defines no positive-definite physical Hilbert space and no self-adjoint transfer-matrix spectral gap for the gauge-fixed gluon field. Establishing a continuum Yang--Mills mass gap requires constructing a reflection-positive continuum limit of gauge-invariant Wilson observables (such as glueball correlators) and controlling non-Abelian asymptotic freedom ($\Lambda_{\mathrm{QCD}}$)---none of which is addressed by Gaussian-kinetic or GZ/RGZ gluon-propagator surrogates (compare the companion structural-limit analyses~\cite{Eriksson2026Curvature,Eriksson2026MorseBott}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Positivity of $d\sigma(\omega)=\omega e^{-\omega/\Lambda}\,d\omega$ on $(0,\infty)$ immediately implies OS reflection positivity ($\sum_{j,k} \bar c_j c_k C(t_j+t_k) = \int_0^\infty |\sum_j c_j e^{-\omega t_j}|^2\,d\sigma(\omega) \ge 0$). Direct elementary integration gives $C(t) = \int_0^\infty \omega e^{-\omega(t+\Lambda^{-1})}\,d\omega = (t+\Lambda^{-1})^{-2}$ and $D(0) = 2\int_0^\infty C(t)\,dt = 2\Lambda < \infty$, while $\lim_{t\to\infty} t^2 C(t)=1$ rules out any exponential decay $O(e^{-mt})$ ($m>0$). (b) Follows immediately from Theorem~\ref{thm:rgz-nogo} and the Osterwalder--Schrader reconstruction theorem~\cite{OsterwalderSchrader1973}.
+\end{proof}
+
+%=============================================================================
+\section{Formal Verification, Exact Suite, and Reproducibility}
+\label{sec:verification}
+%=============================================================================
+
+Every algebraic, spectral, combinatorial, and positivity-violation theorem in Sections~\ref{sec:operators}--\ref{sec:positivity-nogo} is independently verified in the public MIT companion repository~\cite{Eriksson2026Repo}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]\sloppy
+  \item \textbf{Standalone zero-Mathlib Lean~4.36.0} (\nolinkurl{lean/GribovZwanzigerLattice.lean}, \nolinkurl{lean/AuditAxioms.lean}): 45 audited headline theorems compiled under \texttt{-DwarningAsError=true} with \texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 native\_decide}, and axioms restricted to \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (6 axiom-free, 2 \texttt{propext}-only, 21 \texttt{propext}+\texttt{Quot.sound}, and 16 using all three).
+  \item \textbf{AST-audited zero-float Python suite} (\nolinkurl{src/ast_zero_float_audit.py}, \nolinkurl{src/exact_verify.py}, \nolinkurl{tests/test_exact_suite.py}): Enforces zero float literals, zero \texttt{float()} casts, and zero floating-point scientific library imports across \texttt{src/} and \texttt{tests/}, executing 7 exact SymPy/\texttt{Fraction} suites and 8/8 \texttt{pytest -W error} tests.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.75cm}
+  >{\raggedright\arraybackslash}p{6.25cm}
+  >{\raggedright\arraybackslash}p{5.10cm}@{}}
+\toprule
+\textbf{Manuscript Result} & \textbf{Lean~4.36.0 Audited Declarations (45 total)} & \textbf{Exact Zero-Float Python Suite} \\
+\midrule
+Thm.~\ref{thm:popoviciu} ($\cad(N_c)$) & \leanid{popoviciu_bound_int}, \leanid{popoviciu_even_sharp_witness}, \leanid{popoviciu_su3_exact_bound}, \leanid{popoviciu_odd_sharp_witness}, \leanid{popoviciu_su2_exact}, \leanid{popoviciu_su3_sharp_witness}, \leanid{c_ad_sq_odd_strictly_sharper} & \leanid{suite_1_popoviciu_adjoint_constants} ($N_c=2\dots 8$ exact ratios; $\mathrm{SU}(2),\mathrm{SU}(3)$ Casimir \& quartic traces). \\
+Thms.~\ref{thm:v1-sym-obstructions}--\ref{thm:Mlink-structure} ($\Mlink$, $\Plink$, Lem.~10) & \leanid{midpoint_L2_collapse}, \leanid{midpoint_checkerboard_annihilation}, \leanid{link_operator_real_symmetric}, \leanid{link_operator_annihilates_constants}, \leanid{link_operator_injective_L_ge_3}, \leanid{link_checkerboard_nonzero_L4_d2}, \leanid{link_shifted_parity_involution}, \leanid{link_shifted_parity_intertwining}, \leanid{su2_negation_not_automorphism}, \leanid{su2_adjoint_casimir_exact}, \leanid{su2_quartic_color_traces}, \leanid{color_cubic_trace_refutes_negation_symmetry}, \leanid{marginal_evenness_from_fiber_involution} & \leanid{suite_2_operator_taxonomy_and_parity} ($L=2$ collapse, $L=4$ checkerboard $0$ vs.\ $32$, $L=3$ exact $\det'\Plink-\det'=0$ and $\Tr(Z^3)=-\sqrt{3}/1152$). \\
+Thms.~\ref{thm:dipole-ceiling}--\ref{thm:plane-wave-d2} (Horizon bounds) & \leanid{dipole_kinetic_energy_exact}, \leanid{dipole_link_bound_two_orientations}, \leanid{global_operator_ceiling_algebra}, \leanid{plane_wave_trig_cancellation}, \leanid{plane_wave_zero_mode_bound_algebra}, \leanid{d2_L3_tan_ceiling_exact}, \leanid{d2_universal_propagator_constants_su2_su3} & \leanid{suite_3_deterministic_horizon_bounds} (symbolic $L=3$ dipole $=8-gs/3$, $A_\perp$-free plane wave $=6-\sqrt{3}gs/3$, constants $72,36$). \\
+Thms.~\ref{thm:horizon-properties}--\ref{thm:bl-bounds} ($\Hlink$, BL) & \leanid{schur_complement_convexity_cleared}, \leanid{horizon_hessian_perfect_square}, \leanid{horizon_global_coercivity_cleared}, \leanid{horizon_weak_field_exact_sum}, \leanid{brascamp_lieb_rgz_zero_mode_cleared} & \leanid{suite_4_zwanziger_horizon_convexity_and_coercivity} (exact weak-field $8/9$, nonlinear $41232/46117>1/6$, midpoint gap $>0$). \\
+Thms.~\ref{thm:horizon-moments}--\ref{thm:two-loop-g4} (v1 adjudication) & \leanid{jacobi_minor_singularity_cancellation}, \leanid{sv1_pointwise_identity}, \leanid{ibp_sv1_sign_criterion}, \leanid{exact_L3_d2_lattice_sums}, \leanid{exact_L3_d2_g4_two_loop_rational_witness}, \leanid{ir_tree_scaling_exponent_violation} & \leanid{suite_5_v1_adjudication_and_two_loop_shift} ($S_{\mathrm{v1}}$ exact on $L=2,3,4,6$; $23/11664$ shift) \& \leanid{suite_7_d3_sign_flip_exact} ($L_*(3)=42$). \\
+Thms.~\ref{thm:rgz-nogo}--\ref{thm:logical-independence} (RGZ no-go) & \leanid{rgz_Q_at_M2_positive}, \leanid{rgz_complex_pole_discriminant}, \leanid{rgz_residue_product_negative}, \leanid{rgz_regime_II_light_pole_and_C0}, \leanid{rgz_regime_III_heavy_pole_and_C_pos}, \leanid{os_hankel_2x2_determinant_identity}, \leanid{discrete_scaling_sum_rule_negativity} & \leanid{suite_6_rgz_spectral_positivity_nogo} (all 3 regimes, exact $\det H_2$, double-pole limit, discrete $L=4$ sum rule). \\
+\bottomrule
+\end{tabular}
+\caption{Complete cross-reference between manuscript theorems, the 45 audited Lean~4.36.0 declarations, and the 7 zero-float exact Python suites.}
+\label{tab:crossref}
+\end{table}
+
+\paragraph{Reproducibility commands.}
+All formal and exact checks are reproduced from the repository root via:
+{\small
+\begin{verbatim}
+cd lean
+lean -DwarningAsError=true -o GribovZwanzigerLattice.olean \
+     GribovZwanzigerLattice.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+cd ..
+python3 src/ast_zero_float_audit.py
+python3 src/exact_verify.py
+pytest -W error -v
+\end{verbatim}
+}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,44 @@
+name: Verify Lean 4.36.0 and Zero-Float Exact Suite
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  lean-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build and Axiom-Audit Standalone Zero-Mathlib Lean 4.36.0
+        run: |
+          lean --version
+          cd lean
+          lean -DwarningAsError=true -o GribovZwanzigerLattice.olean GribovZwanzigerLattice.lean
+          LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > audit_axioms.log
+          cat audit_axioms.log
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' audit_axioms.log)" -eq 45
+          ! grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' audit_axioms.log
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install exact verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy pytest
+
+      - name: Run AST Zero-Float Audit, Exact Verifier, and Pytest
+        run: |
+          python src/ast_zero_float_audit.py
+          python src/exact_verify.py
+          pytest -W error -v

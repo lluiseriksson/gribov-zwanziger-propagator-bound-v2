@@ -1,0 +1,2651 @@
+AIRR.SCIENCE · ARR-2026-0PJHG1P2B09S2SXM v2 [Mathematical Physics] 9 Dec 2026
+
+Exact Finite-Volume Gribov–Zwanziger Lattice
+Measures: Link-Difference Faddeev–Popov
+Geometry, Deterministic Horizon Bounds,
+Brascamp–Lieb Propagator Inequalities, Spectral
+Positivity No-Go Theorems, and Complete
+Adjudication of Version 1
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+December 2026
+
+(Version 2 of ARR-2026-0PJHG1P2B09S2SXM)
+Abstract
+
+We present a complete,
+self-contained Version 2 reconstruction of
+ARR-2026-0PJHG1P2B09S2SXM. Every unproved or mathematically defective claim
+of Version 1 [12]—including the non-symmetric forward-difference operator M v1 , the total
+L = 2 collapse and even-L ≥ 4 staggered checkerboard kernel of the site-midpoint operator
+M sym , the false determinant-negation symmetry det′ M (A) = det′ M (−A) for A⊥ ̸= 0,
+the divergent horizon-boundary variance Var(hi ) = +∞ breaking Lemma 14, the missed
+d = 2 infrared divergence and invalid O(N −(m−1) ) scaling of tree-level remainders, the
+non-vanishing O(g 4 ) fluctuation curvature shift refuting the claimed thermodynamic limit,
+the finite-volume d = 3 sign-flip artifact in Remark 18(ii), and all residual mass-gap
+framing—is explicitly retracted and adjudicated with exact finite-lattice proofs and
+symbolic witnesses.
+In their place, we establish five unconditional finite-volume theorem groups for periodic
+lattices Λ = (Z/LZ)d (L ≥ 3, d ≥ 2, gauge group SU(Nc ), Nc ≥ 2): (1) replacing
+M sym by the exact real-symmetric lattice link-difference Faddeev–Popov operator M link (A)
+eliminates both the L = 2 site collapse and the even-L checkerboard kernel, restores
+strict injectivity of W link |V0⊥ and strict convexity of − ln det′ M link for all L ≥ 3, and
+provides the exact link-shifted parity involution (Plink A)µ (x) = −Aµ (−x − µ̂) preserving
+lattice Landau transversality and proving marginal evenness Veff (−s) = Veff (s) despite
+det′ M link (A) ̸= det′ M link (−A); (2) combining the sharp su(Nc ) Popoviciu adjoint constant
+cad (Nc )2 = 2/Nc (Nc even) or 2Nc /(Nc2 − 1) (Nc odd) with a two-site orthogonal color
+dipole yields the volume-independent pointwise link ceiling ∥Aµ (x)∥2 < 4d/(g cad (Nc )) and
+global operator bound 0 ≺ M link (A) ≺ 4d(d + 1)1 on Ωlink , while
+√ an exact real plane-wave
+test vector cancels all A⊥ modes identically to give ∥sµ ∥2 < (2 N /(g cad (Nc ))) tan(π/L)
+2
+tan2 (π/L)
+and an unconditional volume-uniform d = 2 bound Dd=2 (0) < (N8L
+2
+2 2 valid
+c −1)cad (Nc ) g
+link
+for every probability measure supported in Ω
+(including full Wilson Yang–Mills in
+minimal Landau gauge); (3) the exact lattice link-horizon functional H link (A) is globally
+convex on Ωlink (by Schur complement and an exact perfect-square Hessian identity)
+g 2 Nc
+∥A∥22 , yielding Brascamp–Lieb
+and uniformly quadratically coercive, H link (A) ≥ 2d(d+1)
+d
+propagator bounds D(k) ≤ (k̂ 2 + m2A )−1 (k ̸= 0) and D(0) ≤ (d−1)m
+2 for refined Gribov–
+A
+Zwanziger measures (mA > 0, γ ≥ 0, p > 0); (4) complete analytic adjudication of Version 1
+proves the boundary moment dichotomy Eµp [|hi |q ] < ∞ ⇐⇒ q < p + 1 alongside exact
+′′
+Jacobi-minor cancellation of the 1/λ21 pole in Veff
+(0), the exact finite-lattice identity
+˜
+Sv1 (L) = 2I1 (L) − I1 (L)/d with exact d = 3 sign flip at L∗ (3) = 42, and the closed-form
+
+1
+
+O(g 4 ) two-loop curvature shift (exact value 23/11664 on L = 3, d = 2, SU(2); Θ(L2 ) in
+d = 2, Θ(ln L) in d = 3, strictly positive O(1)-in-N limit in d = 4); and (5) a universal
+three-regime spectral-positivity no-go theorem proves via Q(M 2 ) = λ4 > 0 and the exact
+λ4
+−ω− τ
+2 × 2 Osterwalder–Schrader Hankel determinant det H2 (τ ) = − 4ω− ω+ (r
+−
+2 (e
++ −r− )
+−ω+ τ 2
+) < 0 that every Gribov–Zwanziger or Refined Gribov–Zwanziger propagator
+e
+(λ > 0) violates Källén–Lehmann and Osterwalder–Schrader reflection positivity—even in
+the regime where C(t) > 0 decays exponentially for all t ≥ 0—establishing conclusively
+that Landau-gauge D(0) bounds do not imply a physical Yang–Mills mass gap.
+All algebraic, combinatorial, spectral, and positivity-violation theorems are machinechecked in standalone zero-Mathlib Lean 4.36.0 (45 audited headline theorems, zero
+sorry, zero warnings under -DwarningAsError=true, axioms strictly within [propext,
+Classical.choice, Quot.sound]) and cross-verified by an AST-audited zero-float
+SymPy/Fraction suite (7 suites, 8/8 pytest -W error) [9]. No continuum-limit or
+Clay Millennium Yang–Mills mass-gap claim is made.
+
+Keywords: Gribov–Zwanziger measure, lattice Landau gauge, link-difference Faddeev–
+Popov operator, Popoviciu inequality, Brascamp–Lieb inequality, Zwanziger horizon function,
+Osterwalder–Schrader reflection positivity, Lean 4 formalization.
+
+Contents
+1 Introduction, Retraction Ledger, and Epistemic Scope
+1.1 Explicit Version 1 Retraction and Adjudication Ledger . . . . . . . . . . . . . .
+1.2 Epistemic Scope and Formalization Boundary . . . . . . . . . . . . . . . . . . .
+
+3
+3
+3
+
+2 Operator Taxonomy, Link-Difference FP Geometry, and Parity
+2.1 Lattice Conventions and Three Faddeev–Popov Discretizations . . . . . . . . .
+2.2 Obstructions for M sym and Exact Refutation of Version 1 Lemma 10 . . . . . .
+2.3 Exact Structural Restoration via the Link-Difference Operator M link (A) . . . .
+
+3
+3
+6
+7
+
+3 Sharp su(Nc ) Popoviciu Constant and Deterministic Horizon Bounds
+
+8
+
+4 Zwanziger Horizon Convexity, Coercivity, and Brascamp–Lieb Bounds
+
+10
+
+5 Complete Analytic Adjudication of Version 1
+5.1 Horizon-Boundary Moment Dichotomy and Jacobi-Minor Cancellation . . . . .
+5.2 Exact Lattice Sum Identities, d = 3 Sign Flip (L∗ (3) = 42), and IR Scaling . .
+5.3 Exact O(g 4 ) Two-Loop Fluctuation Curvature Shift . . . . . . . . . . . . . . .
+
+13
+13
+14
+16
+
+6 Universal Spectral-Positivity No-Go Theorems for GZ and RGZ
+
+17
+
+7 Formal Verification, Exact Suite, and Reproducibility
+
+20
+
+2
+
+1
+
+Introduction, Retraction Ledger, and Epistemic Scope
+
+The Gribov problem [13, 22, 7, 20] asks how restricting Landau-gauge field configurations
+to the first Gribov region Ω = {A ∈ AT : M (A) ≻ 0} alters infrared gluon correlations. In
+lattice Monte Carlo simulations of pure Yang–Mills theory in minimal Landau gauge, the zeromomentum gluon propagator D(0) is observed to vanish in d = 2 and remain finite and nonzero
+in d = 3, 4 [5, 6, 3, 15], prompting both the Zwanziger horizon-function formulation [23, 24]
+and the Refined Gribov–Zwanziger (RGZ) framework with dimension-two condensates [8].
+Version 1 of the present record (ARR-2026-0PJHG1P2B09S2SXM v1 [12]) attempted to derive
+a volume-uniform upper bound D(0) ≤ Cd,Nc /g 2 and an exact thermodynamic-limit formula
+for a simplified quadratic-kinetic Gribov–Zwanziger lattice measure on (Z/LZ)d (d ≥ 2, L ≥ 2).
+Although archival revisions of Version 1 withdrew the overclaiming “Mass Gap” title and
+diagnosed the non-symmetry of its earliest forward-difference operator M v1 , an independent
+mathematical audit revealed that both retained headline claims of Version 1 fail mathematically
+across multiple structural points.
+Rather than patching a broken proof sketch, Version 2 performs a complete, self-contained
+mathematical reconstruction. Every defect of Version 1 is explicitly retracted and turned into an
+exact obstruction theorem or explicit symbolic witness (Section 5), the defective site-midpoint
+operator M sym is replaced by the canonical real-symmetric link-difference lattice Faddeev–
+Popov operator M link (A) (Section 2), and unconditional finite-volume horizon, coercivity,
+propagator, and spectral-positivity no-go theorems are proved in full detail (Sections 3–6).
+
+1.1
+
+Explicit Version 1 Retraction and Adjudication Ledger
+
+Table 1 records every mathematical flaw identified in Version 1 (and its archival cover revisions),
+its exact refutation mechanism, and the exact Version 2 replacement theorem.
+
+1.2
+
+Epistemic Scope and Formalization Boundary
+
+To prevent any ambiguity between machine-checked algebra, rigorous finite-volume analysis,
+and open problems in constructive quantum field theory [14], Table 2 delineates the exact
+verification and mathematical boundaries of this paper.
+
+2
+
+Operator Taxonomy, Link-Difference FP Geometry, and
+Parity
+
+2.1
+
+Lattice Conventions and Three Faddeev–Popov Discretizations
+
+Fix dimension d ≥ 2, lattice extent L ≥ 2, periodic torus Λ = (Z/LZ)d of cardinality
+d
+N = Ld , dual lattice Λ∗ = {q ∈ 2π
+L {0, . . . , L − 1} }, and gauge group SU(Nc ) (Nc ≥ 2, DG =
+a T b ) = 1 δ ab with
+G
+Nc2 − 1). Let {T a }D
+a=1 be Hermitian generators of su(Nc ) normalized by Tr(T
+2
+P
+a
+b
+abc
+c
+abc
+[T , T ] = if T , where f are real, totally antisymmetric, and satisfy b,c f abc f dbc = Nc δ ad .
+P
+P
+For X = a X a T a ∈ su(Nc ), we write ∥X∥22 := a (X a )2 = 2 Tr(X 2 ) and define the real
+P abc b
+antisymmetric adjoint matrix [ad(X)]ac := b f X .
+The forward, backward, and symmetric site difference operators act on scalar or color-valued
+fields by
+(∂ˆµ+ ψ)(x) = ψ(x + µ̂) − ψ(x),
+(∂ˆµ− ψ)(x) = ψ(x) − ψ(x − µ̂),
+
+(∂ˆsym ψ)(x) = 1 ψ(x + µ̂) − ψ(x − µ̂) ,
+µ
+
+2
+
+P
+ˆ
+and the discrete Laplacian is (−∆ψ)(x)
+= dµ=1 (2ψ(x) − ψ(x + µ̂) − ψ(x − µ̂)) with eigenvalues
+P
+q̂ 2 = dµ=1 q̂µ2 , q̂µ2 := 4 sin2 (qµ /2). Let V0 ⊂ ℓ2 (Λ) ⊗ su(Nc ) denote the DG -dimensional space
+
+3
+
+v1 Item
+
+Defect Identified
+
+Exact Refutation /
+Diagnosis
+
+v2 Replacement
+
+Title / Def. 4
+
+Advertised “Mass Gap” /
+exponential clustering from
+D(0) < ∞.
+Claimed “manifestly
+self-adjoint” and log-concave.
+
+D(0) < ∞ allows algebraic
+decay C(t) ∼ t−2 ; GZ/RGZ
+violates OS positivity.
+Non-symmetric; negative
+small-L curvature;
+log-concavity fails.
+On (Z/2Z)d , ∂ˆsym ≡ 0,
+M sym (A) = M0 , Z = +∞,
+D(0) = +∞.
+Staggered checkerboard
+mode B ̸= 0 lies in ker W sym ;
+Ωsym unbounded.
+False for A⊥ ̸= 0: exact
+L√
+= 3, d = 2 cubic trace
+− 3/1152 ̸= 0; site parity
+breaks ∂ˆ− · A = 0.
+Near generic smooth ∂Ω,
+(det′ M )h2i ∼ c/t ∈
+/ L1 , so
+Varµ1 (hi ) = +∞.
+In d = 2,
+1
+I˜1 (L) ∼ 4π
+ln L → ∞; 2m-th
+trace is Θ(N m(2/d−1) )
+(N −2/3 in d = 3).
+Exact O(g 4 ) two-loop shift is
+Θ(L2 ) (d = 2), Θ(ln L)
+(d = 3), and c4 > 0 (d = 4).
+Exact IBP gives
+(3)
+Sv1 (∞) = (4I1 − 1)/6 ≈
++0.001821 > 0; sign flips at
+L∗ (3) = 42.
+Exact d = 3 limit is I˜1 (∞) =
+1
+1 (3)
+I (∞) − 12
+≈ 0.043032;
+2 1
+phenomenological claim
+withdrawn.
+
+Thms. 6.1–6.2 (no-go &
+scope).
+
+M v1 (Sec. 3.5)
+
+M sym at L = 2
+(Thm. 5,
+Lem. 17)
+M sym even
+L ≥ 4 (Lem. 6)
+Lem. 10
+(det′ M (−A))
+
+Lem. 14
+(Var(hi ))
+Eq. (14) &
+Lem. 16 (d ≥ 2)
+
+Thm. 5 (L → ∞
+limit)
+Rem. 18(ii)
+
+Table 1 (v1/v2)
+
+Claimed uniform bound for
+all L ≥ 2 via compactness.
+Claimed − ln det′ M sym
+strictly convex and Ωsym
+bounded.
+Claimed
+det′ M (A) = det′ M (−A) for
+all A ∈ Ω; wrong parity.
+Claimed uniform
+Brascamp–Lieb bound on
+cumulants κn (hi ).
+Claimed I˜1 < ∞ in d ≥ 2
+and O(N −(m−1) ) tree
+remainders.
+Claimed
+∆(s) − ∆(0) = O(N −1 )
+giving exact D(0).
+Claimed Sv1 (L) < 0 persists
+as L → ∞ in d = 3.
+
+Used I˜1 ≈ 0.0412 in d = 3
+text/table mismatch; SU(3)
+β = 6 scale for SU(2).
+
+Thms. 2.2 & 2.3
+(M link ).
+Thm. 2.2(a) (L = 2
+collapse) & L ≥ 3.
+Thms. 2.2(b), 2.3(b),
+3.2.
+Thm. 2.2(c) &
+Thm. 2.3(c) (Plink ).
+
+Thm. 5.1 (moment
+dichotomy & Jacobi
+cancellation).
+Thm. 5.2 (exact IR
+scaling) & Thm. 3.3
+(d = 2 bound).
+Thm. 5.3 (exact O(g 4 )
+shift) & Thm. 4.3 (RGZ
+bounds).
+Thm. 5.2(b) (exact
+d = 3 sign flip
+L∗ (3) = 42).
+Exact rational tables;
+zero continuum
+phenomenology claimed.
+
+Table 1:
+Complete Version 1 retraction and Version 2 replacement ledger for
+ARR-2026-0PJHG1P2B09S2SXM.
+
+4
+
+Layer
+
+What Is Proved Here
+
+Explicitly Outside Scope / Open
+
+Lean 4.36.0
+(Zero-Mathlib, 45
+theorems)
+
+Popoviciu even/odd bounds & witnesses;
+L = 2 collapse, checkerboard kernel, link
+symmetry/injectivity, Plink involution;
+su(2) Lie/Casimir/cubic traces; dipole &
+plane-wave identities; Schur convexity,
+horizon Hessian, Jacobi cancellation;
+Sv1 /IBP/IR exponents; all RGZ pole,
+residue, and 2 × 2 OS Hankel
+determinant theorems.
+Exact symbolic M link , M sym matrices
+(L = 2, 3, 4); exact det′ parity/negation
+witnesses; exact symbolic dipole &
+A⊥ -free plane-wave forms; exact
+nonlinear H link convexity/coercivity;
+exact L = 3, d = 2 rational O(g 4 ) shift
+23/11664; exact RGZ
+Hankel/double-pole limits; 25-digit
+SymPy verification of L∗ (3) = 42.
+Unconditional finite-volume bounds for
+M link , Ωlink , H link , and log-concave
+GZ/RGZ lattice measures
+(L ≥ 3, d ≥ 2, Nc ≥ 2); deterministic
+d = 2 uniform bound for all measures
+supported on Ωlink (including Wilson
+Yang–Mills); exact O(g 4 ) shift and
+universal RGZ OS-positivity violation.
+
+Continuous Lebesgue integrals,
+Brascamp–Lieb/Prékopa measure
+theory, infinite-volume limits, and
+Watson integral transcendental
+evaluation (proved analytically in
+manuscript).
+
+Zero-Float Python
+(7 suites, 8/8
+pytest)
+
+Manuscript
+Finite-Volume
+Analysis
+
+High-L Monte Carlo sampling of full
+Wilson lattice Yang–Mills;
+non-perturbative continuum RG flows.
+
+Volume-uniform bound on D(0) for
+unregularized (mA = 0, γ = 0)
+quadratic GZ in d ≥ 3; continuum limit
+(a → 0, ΛQCD ); physical
+gauge-invariant glueball mass gap; Clay
+Millennium Yang–Mills problem [14].
+
+Table 2: Scope and formalization boundary separating proved finite-volume lattice theorems
+from open continuum Yang–Mills questions.
+of spatially constant color fields, and V0⊥ = {ψ :
+of dimension (N − 1)DG .
+
+x∈Λ ψ(x) = 0} its orthogonal complement
+
+P
+
+Definition 2.1 (Lattice Landau Hyperplane and Zero-Mode Decomposition). A link-valued
+gauge field A = {Aaµ (x)} ∈ RdN DG lies in the lattice Landau hyperplane AT if
+(∂ˆ− · A)b (x) :=
+
+d
+X
+
+Abµ (x) − Abµ (x − µ̂) = 0
+
+
+∀x ∈ Λ, b ∈ {1, . . . , DG }.
+
+(1)
+
+µ=1
+
+We decompose AT = A0 ⊕ A⊥ orthogonally into K := dDG zero modes sbµ := √1N
+
+b
+x∈Λ Aµ (x)
+and (d − 1)(N − 1)DG nonzero-momentum transverse modes A⊥ satisfying x (A⊥ )bµ (x) = 0.
+P
+P
+In Fourier space Ãbµ (k) = √1N x e−ik·x Abµ (x), condition (1) reads µ (1 − e−ikµ )Ãbµ (k) = 0,
+
+P
+
+P
+
+and the gluon propagator is
+
+
+
+
+
+D
+
+d X
+G
+X
+1
+D(k) :=
+Eµ 
+|Ãaµ (k)|2  ,
+(d − 1)DG
+µ=1 a=1
+
+D(0) =
+
+
+
+1
+Eµ ∥s∥22 .
+(d − 1)DG
+
+(2)
+
+ˆ ⊗ 1)
+Three candidate lattice Faddeev–Popov operators M (A) = M0 + W (A) (M0 = −∆
+arise:
+1. v1 Forward-difference operator M v1 (A) = −∂ˆµ− (δ ac ∂ˆµ+ + gf abc Abµ · ) (non-symmetric,
+as already diagnosed in v1 Section 3.5).
+2. v1/v2 Site-midpoint operator M sym (A):
+(M
+
+sym
+
+d
+X
+
+ˆ a )(x) − g
+(A)ψ) (x) = (−∆ψ
+f abc Abµ (x)(∂ˆµsym ψ c )(x) + ∂ˆµsym (Abµ ψ c )(x) . (3)
+2 µ=1
+a
+
+
+
+5
+
+
+
+3. Canonical lattice link-difference operator M link (A) (the linearized second variation
+P
+of the lattice Landau functional FU [g] = − x,µ Re Tr Uµg (x) [23, 5]):
+(M
+
+link
+
+d
+X
+
+ˆ a )(x) + g
+(A)ψ) (x) = (−∆ψ
+f abc Abµ (x)ψ c (x + µ̂) − Abµ (x − µ̂)ψ c (x − µ̂) , (4)
+2 µ=1
+a
+
+
+
+
+
+with quadratic form
+⟨ψ, M link (A)ψ⟩ =
+
+d
+XX
+
+∥ψ(x + µ̂) − ψ(x)∥22 + g
+
+x∈Λ µ=1
+
+2.2
+
+d
+XX
+
+f abc Abµ (x) ψ a (x) ψ c (x + µ̂). (5)
+
+x∈Λ µ=1
+
+Obstructions for M sym and Exact Refutation of Version 1 Lemma 10
+
+Theorem 2.2 (Collapse, Checkerboard Kernel, and Parity Obstructions). Let d ≥ 2, Nc ≥ 2,
+and g > 0.
+(a) L = 2 total collapse of M sym : On (Z/2Z)d , x + µ̂ ≡ x − µ̂ (mod 2) for every x, µ, so
+∂ˆµsym ≡ 0 identically. Hence M sym (A) = M0 ≻ 0 for all A ∈ AT , Ωsym = AT , Veff (s) is
+constant on RK , Z = +∞, and D(0) = +∞. This refutes Version 1 Theorem 5 (“all
+L ≥ 2”) and Lemma 17.
+(b) Even-L ≥ 4 staggered checkerboard kernel of W sym : For every even L = 2m ≥ 4
+and every nonzero c ∈ su(Nc ), the staggered transverse field
+B1a (x) = (−1)x1 +x2 ca ,
+
+B2a (x) = −(−1)x1 +x2 ca ,
+
+Bµa (x) = 0 (µ ≥ 3)
+
+satisfies ∂ˆ− · B = 0 and Bµa (x) + Bµa (x ± µ̂) = 0 on every link, whence W sym (B) = 0
+identically on ℓ2 (Λ) ⊗ su(Nc ). Consequently, for every even L ≥ 4, A 7→ − ln det′ M sym (A)
+is not strictly convex on Ωsym (refuting Version 1 Lemma 6) and Ωsym is unbounded
+along R · B.
+(c) Refutation of det′ M (A) = det′ M (−A) for A⊥ ̸= 0 (Version 1 Lemma 10): The
+map X 7→ −X is not a Lie-algebra automorphism of su(Nc ) for any Nc ≥ 2 (in su(2),
+[−e1 , −e2 ] = e3 =
+̸ −[e1 , e2 ]). On L = 3, d = 2, SU(2) with the transverse field A31 (x) = 13 ,
+1
+1
+A2 (x) = 2 cos(2πx1 /3), A22 (x) = 12 sin(2πx1 /3) (all other components 0, g = 1), both
+M link and M sym satisfy det′ M (A) ̸= det′ M (−A); specifically for M link ,
+√
+
+3
+−1
+link
+3
+TrV ⊥ (M0 W (A)) = −
+̸= 0,
+0
+1152
+√
+′
+′
+336859869438609384141 3
+link
+link
+̸= 0.
+det M (A) − det M (−A) = −
+536870912
+Proof. (a) On Z/2Z, (x+1) mod 2 = (x−1) mod 2, so ∂ˆµsym f (x) = 12 (f (x+ µ̂)−f (x− µ̂)) = 0 for
+ˆ ⊥ ⟩ − ln det′ M0
+every function f . Thus W sym (A) = 0 in (3), leaving V (s, A⊥ ) = 12 ⟨A⊥ , (−∆)A
+R
+independent of s ∈ RK , so RK e−Veff (s) ds = +∞.
+P
+(b) Expand (3) as (W sym (B)ψ)a (x) = − g4 µ f abc [(Bµb (x) + Bµb (x + µ̂))ψ c (x + µ̂) − (Bµb (x) +
+Bµb (x − µ̂))ψ c (x − µ̂)]. Because L = 2m is even, (−1)((x1 ±1) mod L)+x2 = −(−1)x1 +x2 and
+(−1)x1 +((x2 ±1) mod L) = −(−1)x1 +x2 , so every link sum Bµb (x) + Bµb (x ± µ̂) vanishes identically.
+Transversality holds because (B1 (x) − B1 (x − 1̂)) + (B2 (x) − B2 (x − 2̂)) = 2B1 (x) + 2B2 (x) = 0.
+Therefore M sym (A + tB) = M sym (A) for all t ∈ R, proving both failure of strict convexity and
+unboundedness of Ωsym .
+(c) For Nc ≥ 2, any embedded su(2) triple satisfies [−e1 , −e2 ] = e3 ̸= −e3 = −[e1 , e2 ],
+ruling out any color-only orthogonal similarity U ad(X)U T = ad(−X). For the explicit
+6
+
+L = 3, d = 2, SU(2) field A, ∂ˆ− · A = 0 holds immediately since A1 is constant and A2
+depends only on x1 . Exact matrix evaluation on the 24-dimensional subspace√V0⊥ (verified
+symbolically with zero floats in Suite 2 of [9]) gives Tr[(M0−1 W link (A))3 ] = − 3/1152 ̸= 0;
+because Tr((−Z)3 ) = − Tr(Z 3 ), det′ (M0 + W ) and det′ (M0 − W ) necessarily differ, with the
+exact algebraic difference stated above.
+
+2.3
+
+Exact Structural Restoration via the Link-Difference Operator M link (A)
+
+Theorem 2.3 (Symmetry, Injectivity, Strict Convexity, and Link-Shifted Parity for M link ).
+For every L ≥ 3, d ≥ 2, Nc ≥ 2, and g > 0:
+(a) Real symmetry and constant annihilation: M link (A) is real symmetric on all of
+ℓ2 (Λ) ⊗ su(Nc ) for every A ∈ RdN DG . For every A ∈ AT , M link (A)V0 = {0}, so M link (A)
+maps V0⊥ → V0⊥ self-adjointly.
+(b) Strict injectivity and strict convexity (odd and even L ≥ 3): The linear map
+B 7→ W link (B)|V ⊥ is strictly injective on AT . In particular, on the L = 4, d = 2, SU(2)
+0
+checkerboard mode of Theorem 2.2(b) (c = e3 , g = 1), ∥W link (B)∥2F = 32 > 0. Consequently, the first Gribov region
+Ωlink := A ∈ AT : M link (A)|V ⊥ ≻ 0
+
+
+0
+
+is open and convex, and A 7→ − ln det′ M link (A) is strictly convex on Ωlink .
+(c) Exact link-shifted parity and marginal evenness: Define the orthogonal involution
+(Plink A)bµ (x) := −Abµ (−x−µ̂) on RdN DG and (P ψ)a (x) := ψ a (−x) on ℓ2 (Λ)⊗su(Nc ). Then
+ˆ Plink negates the zero mode (Plink (s, A⊥ ) =
+Plink (AT ) = AT , Plink commutes with −∆,
+⊥
+(−s, Plink A⊥ )), and
+P M link (A) P T = M link (Plink A)
+
+(6)
+
+∀A ∈ AT .
+
+Hence det′ M link (Plink A) = det′ M link (A) identically, Plink (Ωlink ) = Ωlink , and any Prékopa
+marginal potential Veff (s) obtained by integrating A⊥ over Ωlink is strictly convex and
+strictly even, Veff (−s) = Veff (s), with unique global minimum at s = 0.
+Proof. (a) In (4), the off-diagonal block connecting site x to x + µ̂ is [W link (A)](x,a),(x+µ̂,c) =
+g P
+abc Ab (x), while the transposed block connecting x + µ̂ to x is − g P f cba Ab (x) =
+µ
+µ
+bf
+b
+2
+2
+P
+ˆ =0
++ g2 b f abc Abµ (x) by antisymmetry f cba = −f abc . For a spatially constant ψ c (x) ≡ uc , −∆u
+P
+and (W link (A)u)a (x) = g2 b f abc (∂ˆ− · A)b (x) uc = 0 by (1).
+(b) Suppose B ∈ AT satisfies W link (B)|V ⊥ = 0. By (a), W link (B) is symmetric and vanishes
+0
+on V0 , hence W link (B) = 0 on the entire space ℓ2 (Λ) ⊗ su(Nc ). Because L ≥ 3, for every site x
+and direction µ, (x + µ̂) mod L =
+̸ (x − µ̂) mod L, so the unordered pair {x, x + µ̂} belongs
+to the unique directed link (x, µ). Thus the matrix block [W link (B)](x,·),(x+µ̂,·) = g2 ad(Bµ (x))
+must vanish identically for every (x, µ). Since su(Nc ) is semisimple (ker ad = {0}), Bµ (x) = 0
+for all (x, µ), proving strict injectivity. Because M link (A) is affine and symmetric, Ωlink is
+convex; by Bhatia’s log-determinant concavity formula [1, Thm. V.2.5], for any A ∈ Ωlink and
+B ∈ AT \ {0},
+
+h
+′
+2 i
+d2 
+link
+link
+−1
+link
+det
+M
+(A
++
+tB)
+=
+Tr
+M
+(A)
+W
+(B)
+−
+ln
+⊥
+V0
+dt2
+t=0
+2
+
+= M link (A)−1/2 W link (B)M link (A)−1/2 F > 0,
+where strict positivity follows from W link (B)|V ⊥ ̸= 0.
+0
+
+7
+
+2 = id because −(−x − µ̂) − µ̂ = x, and | det P
+(c) Directly, Plink
+link | = 1. Transversality is
+preserved:
+
+(∂ˆ− · Plink A)b (x) =
+
+X
+
+
+−Abµ (−x − µ̂) + Abµ (−x) = (∂ˆ− · A)b (−x) = 0.
+
+µ
+
+ˆ commutes with Plink .
+Clearly x (Plink A)bµ (x) = − y Abµ (y), so Plink sends s 7→ −s, and (−∆)
+For the interaction quadratic form (5), substituting y = −x − µ̂ (so −x = y + µ̂) gives
+P
+
+P
+
+⟨P ψ, W link (A)P ψ⟩ = g
+
+X
+
+=g
+
+X
+
+=g
+
+X
+
+f abc Abµ (x) ψ a (−x) ψ c (−x − µ̂)
+
+x,µ
+
+f abc Abµ (−y − µ̂) ψ a (y + µ̂) ψ c (y)
+
+y,µ
+
+f abc −Abµ (−y − µ̂) ψ a (y) ψ c (y + µ̂) = ⟨ψ, W link (Plink A)ψ⟩,
+
+
+y,µ
+⊥ A
+using f cba = −f abc , Rproving (6). Changing integration variable A⊥ 7→ Plink
+⊥ (Jaco−V
+(s)
+−V
+(s,A
+)
+⊥ dA
+bian 1) in e eff = {A⊥ :(s,A⊥ )∈Ωlink } e
+immediately
+yields
+V
+(−s)
+=
+Veff (s),
+eff
+⊥
+while Prékopa’s theorem [18] and strict convexity of V (established whenever V includes
+− ln det′ M link ) give strict convexity of Veff and hence unique minimum at s = 0.
+
+Remark 2.4 (Resolution of Version 1 Lemma 10 and Companion Parity). On the L = 3, d =
+2, SU(2) witness of Theorem 2.2(c), exact symbolic verification confirms det′ M link (Plink A) −
+det′ M link (A) = 0 identically even while det′ M link (A) − det′ M link (−A) ̸= 0. Note that for
+pure zero modes A = (s, 0), Plink (s, 0) = (−s, 0), recovering det′ M link (s, 0) = det′ M link (−s, 0)
+on the zero-mode slice; the error in Version 1 Lemma 10 was asserting det′ M (A) = det′ M (−A)
+at A⊥ ̸= 0.
+
+3
+
+Sharp su(Nc ) Popoviciu Constant and Deterministic Horizon
+Bounds
+
+Every theorem in this section holds deterministically on Ωlink —without any Gaussian-kinetic
+approximation, perturbative expansion, or assumption on the gauge action—and therefore
+applies simultaneously to quadratic GZ measures, Zwanziger horizon-weighted measures,
+refined GZ measures, and full non-Abelian Wilson Yang–Mills theory in minimal Landau
+gauge.
+Theorem 3.1 (Sharp su(Nc ) Popoviciu Adjoint-Operator Constant). For every Nc ≥ 2 and
+every X ∈ su(Nc ), the adjoint operator norm satisfies
+∥ ad(X)∥op ≥ cad (Nc ) ∥X∥2 ,
+
+cad (Nc )2 :=
+
+ 2
+
+
+,
+
+
+Nc
+2Nc
+
+
+
+,
+Nc2 − 1
+
+Nc even,
+(7)
+Nc odd.
+
+Equality holds for all X ∈ su(2) (cad (2) = 1), and is attained for every Nc ≥ 3 by the diagonal
+traceless generator with ⌊Nc /2⌋ eigenvalues equal to ⌈Nc /2⌉ and ⌈Nc /2⌉ eigenvalues equal to
+−⌊Nc /2⌋. In particular, cad (3)2 = 3/4 (strictly sharper than the even-parity floor 2/3).
+c
+Proof. Let λ1 ≥ λ2 ≥ · · · ≥ λNc be the real eigenvalues of X = a X a T a , so N
+j=1 λj = 0
+PNc 2
+and j=1 λj = Tr(X 2 ) = 12 ∥X∥22 . Since the eigenvalues of ad(X) are ±i(λj − λk ), we have
+∥ ad(X)∥op = ∆ := λ1 − λNc . If ∆ = 0 then X = 0 and (7) is trivial; assume ∆ > 0 and set
+P c
+uj := (λj − λNc )/∆ ∈ [0, 1], with ū := N1c N
+j=1 uj = −λNc /∆. Then
+
+P
+
+Nc
+X
+∥X∥22
+=
+(uj − ū)2 .
+2∆2
+j=1
+
+8
+
+P
+
+2
+Nc
+c
+The objective F (u) = N
+j=1 (uj − ū) is convex on the hypercube [0, 1] , so its global maximum
+is attained at an extreme point u ∈ {0, 1}Nc (compare [17, 2]). If r ∈ {0, 1, . . . , Nc } coordinates
+equal 1 and Nc − r equal 0, then ū = r/Nc and
+
+P
+
+
+
+F (u) = r 1 −
+
+r
+Nc
+
+2
+
++ (Nc − r)
+
+
+
+r
+Nc
+
+2
+
+=
+
+r(Nc − r)
+.
+Nc
+
+Maximizing the integer product r(Nc − r) over r ∈ {0, . . . , Nc } gives Nc2 /4 for even Nc (at
+r = Nc /2) and (Nc2 − 1)/4 for odd Nc (at r = (Nc ± 1)/2). Dividing by Nc and multiplying
+∥X∥2
+by 2 yields ∆2 2 ≤ cad (Nc )−2 , which is (7), with equality achieved at the stated extremal
+spectra.
+Theorem 3.2 (Pointwise Link Bound, Boundedness of Ωlink , and Global Operator Ceiling).
+Let L ≥ 3, d ≥ 1, Nc ≥ 2, and g > 0. For every configuration A ∈ Ωlink and every directed
+link (x0 , µ) ∈ Λ × {1, . . . , d}:
+∥ ad(Aµ (x0 ))∥op <
+
+4d
+,
+g
+
+∥Aµ (x0 )∥2 <
+
+4d
+.
+g cad (Nc )
+
+(8)
+
+In particular, Ωlink is strictly bounded inside an L-independent ℓ∞ ball of radius 4d/(g cad (Nc )),
+and the Faddeev–Popov operator obeys the uniform global spectral sandwich
+0 ≺ M link (A) V ⊥ ≺ 4d(d + 1) 1V ⊥
+0
+
+0
+
+∀A ∈ Ωlink .
+
+(9)
+
+Proof. Fix A ∈ Ωlink , a link (x0 , µ), and any two orthonormal real color vectors u, v ∈ su(Nc )
+(∥u∥2 = ∥v∥2 = 1, ⟨u, v⟩ = 0). Define the two-site dipole field ψ ∈ ℓ2 (Λ) ⊗ su(Nc ) by ψ(x0 ) = u,
+ψ(x0 + µ̂) = v, and ψ(y) = 0 for all y ∈
+/ {x0 , x0 + µ̂}. Since L ≥ 3, x0 and x0 + µ̂ are distinct,
+ψ is not spatially constant (its projection ψ⊥ ∈ V0⊥ is nonzero), and by Theorem 2.3(a),
+⟨ψ, M link (A)ψ⟩ = ⟨ψ⊥ , M link (A)ψ⊥ ⟩ > 0.
+Because L ≥ 3, x0 + µ̂ ̸= x0 − µ̂, so {x0 , x0 + µ̂} share only the single lattice edge (x0 , µ).
+In (5):
+• The kinetic sum has ∥v − u∥22 = 2 on edge (x0 , µ), plus 2d − 1 edges incident to x0
+contributing ∥u∥22 = 1 each, plus 2d − 1 edges incident to x0 + µ̂ contributing ∥v∥22 = 1
+each, totaling 2 + 2(2d − 1) = 4d.
+• Every edge other than (x0 , µ) has at least one endpoint with ψ = 0, so the interaction
+sum collapses to the single term gf abc Abµ (x0 )ua v c = g⟨u, ad(Aµ (x0 ))v⟩.
+Swapping (u, v) ↔ (v, u) flips the sign of the antisymmetric form ⟨u, ad(Aµ (x0 ))v⟩, so positivity
+of both dipoles forces 4d ± g⟨u, ad(Aµ (x0 ))v⟩ > 0. Because ad(Aµ (x0 )) is real antisymmetric,
+its singular values are attained on orthonormal pairs (u, v) (⟨u, ad(A)u⟩ = 0 identically),
+yielding ∥ ad(Aµ (x0 ))∥op < 4d/g. Applying Theorem 3.1 gives the second inequality in (8).
+ˆ
+Finally, for any nonzero ψ ∈ V0⊥ , the discrete Laplacian satisfies ⟨ψ, (−∆)ψ⟩
+≤ 4d∥ψ∥22 ,
+while (8) and AM–GM give
+⟨ψ, W link (A)ψ⟩ ≤ g
+
+X
+
+∥ ad(Aµ (x))∥op ∥ψ(x)∥2 ∥ψ(x + µ̂)∥2
+
+x,µ
+
+< 4d
+
+X ∥ψ(x)∥2 + ∥ψ(x + µ̂)∥2
+2
+
+x,µ
+
+2
+
+2
+
+= 4d2 ∥ψ∥22 .
+
+Adding the kinetic bound 4d∥ψ∥22 yields ⟨ψ, M link (A)ψ⟩ < 4d(d + 1)∥ψ∥22 , proving (9).
+
+9
+
+Theorem 3.3 (Exact Plane-Wave A⊥ -Cancellation and Universal d = 2 Propagator Bound).
+Let L ≥ 3, d ≥ 2, Nc ≥ 2, and g > 0. For every configuration A = (s, A⊥ ) ∈ Ωlink and every
+axis µ ∈ {1, . . . , d}:
+√
+√
+ 
+ 
+2 N
+2 N
+π
+π
+,
+∥sµ ∥2 <
+.
+(10)
+∥ ad(sµ )∥op <
+tan
+tan
+g
+L
+g cad (Nc )
+L
+Consequently, for every probability measure µ supported inside Ωlink (including full non-Abelian
+Wilson Yang–Mills theory in minimal Landau gauge, quadratic GZ, and Zwanziger horizon
+measures),
+4d N tan2 (π/L)
+D(0) <
+.
+(11)
+(d − 1)(Nc2 − 1) cad (Nc )2 g 2
+In particular, in dimension d = 2 (N = L2 ), the bound is volume-uniform for all L ≥ 3:
+Dd=2 (0) <
+
+8 L2 tan2 (π/L)
+216
+8π 2
+L→∞
+≤
+−
+−
+−
+−
+→
+, (12)
+(Nc2 − 1) cad (Nc )2 g 2
+(Nc2 − 1) cad (Nc )2 g 2
+(Nc2 − 1) cad (Nc )2 g 2
+
+giving Dd=2 (0) < 72/g 2 for SU(2) (asymptote 8π 2 /(3g 2 )) and Dd=2 (0) < 36/g 2 for SU(3)
+(asymptote 4π 2 /(3g 2 )), uniformly for all L ≥ 3.
+∗
+Proof. Fix µ ∈ {1, . . . , d}, set q = 2π
+L êµ ∈ Λ \ {0} (note 2q ̸≡ 0 (mod 2π) since L ≥ 3), and
+take orthonormal color vectors u, v ∈ su(Nc ). Consider the real plane-wave test field ψ ∈ V0⊥ :
+
+ψ (x) :=
+a
+
+r
+
+
+2 a
+u cos(q · x) + v a sin(q · x) .
+N
+
+Its norm squared is ∥ψ∥22 = N2 x (cos2 (q · x) + sin2 (q · x)) = 2, and its kinetic form is
+ˆ
+⟨ψ, (−∆)ψ⟩
+= 2q̂ 2 = 8 sin2 (π/L). In the interaction sum (5), antisymmetry f abc = −f cba
+annihilates the symmetric terms ua uc and v a v c , leaving
+P
+
+
+2 abc a c 
+f u v cos(q · x) sin(q · x + qν ) − sin(q · x) cos(q · x + qν )
+N
+2
+= f abc ua v c sin(qν ),
+N
+
+f abc ψ a (x)ψ c (x + ν̂) =
+
+which is identically independent of x. Summing over x ∈ Λ therefore annihilates every nonzeroP
+momentum mode A⊥ identically (since x (A⊥ )bν (x) = 0), and since qν = 0 for ν ̸= µ and
+qµ = 2π/L, we obtain
+⟨ψ, M
+
+link
+
+(A)ψ⟩ = 8 sin
+
+2
+
+Swapping (u, v) ↔ (v, u) and using
+√
+2 N
+g tan(π/L),
+
+π
+L
+
+ 
+
+2g
+2π
++ √ sin
+⟨u, ad(sµ )v⟩ > 0.
+L
+N
+
+
+4 sin2 (π/L)
+sin(2π/L)
+
+
+
+= 2 tan(π/L) yields |⟨u, ad(sµ )v⟩| <
+
+hence (10) by Theorem 3.1. Summing ∥sµ ∥22 over µ = 1, . . . , d and dividing by (d − 1)(Nc2 − 1) gives (11). In d = 2, x 7→ tan(x)/x is strictly increasing on
+√
+(0, π/2), so L tan(π/L) = π tan(π/L)
+decreases strictly for L ≥ 3 from 3 3 (square 27) to π,
+π/L
+yielding (12).
+
+4
+
+Zwanziger Horizon Convexity, Coercivity, and Brascamp–
+Lieb Bounds
+
+We now construct the exact lattice link-horizon functional H link (A) compatible with M link (A)
+and establish non-perturbative propagator inequalities for the general log-concave Gribov–
+Zwanziger family.
+10
+
+(b) Universal d = 2 Gribov-Horizon Bound on Ωlink
+
+Sharp adjoint constant cad(Nc)2
+
+1.0
+
+Even floor 2/Nc
+Odd branch 2Nc/(Nc2 − 1)
+Even Nc exact
+Odd Nc sharp
+
+SU(2) : 1
+
+0.8
+
+SU(3) : 3/4
+
+0.6
+0.4
+0.2
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+Color rank Nc
+
+9
+
+Deterministic d = 2 ceiling g2Dd = 2(0)
+
+(a) Sharp 𝔰𝔲(Nc) Popoviciu Adjoint Constant
+70
+
+SU(2) ceiling (72
+SU(3) ceiling (36
+
+→ 8π2/3)
+→ 4π2/3)
+
+17.5
+
+22.5
+
+60
+50
+36/g 2 at L = 3
+
+40
+30
+20
+10
+0
+
+10
+
+72/g 2 at L = 3
+
+2.5
+
+5.0
+
+7.5
+
+10.0
+
+12.5
+
+15.0
+
+20.0
+
+Lattice extent L (L ≥ 3)
+
+Figure 1: (a) Sharp su(Nc ) Popoviciu adjoint constant cad (Nc )2 (Theorem 3.1) comparing even
+and sharpened odd branches. (b) Universal deterministic d = 2 zero-momentum propagator
+ceiling g 2 Dd=2 (0) on Ωlink (Theorem 3.3), valid for every probability measure supported inside
+the first Gribov region.
+Definition 4.1 (Lattice Link-Horizon Functional). For each link (y, µ) ∈ Λ × {1, . . . , d} and
+color a ∈ {1, . . . , DG }, define the vector Lµ,a,y (A) ∈ V0⊥ ⊗ su(Nc ) by
+c
+
+Lµ,a,y (A) (x) := g
+
+
+
+DG
+X
+
+f abc Abµ (y) δx,y+µ̂ − δx,y .
+
+(13)
+
+
+
+b=1
+
+Note that x∈Λ [Lµ,a,y (A)]c (x) = 0 identically for all A (including pure zero modes), and
+Lµ,a,y (A) is linear in A. The lattice link-horizon functional on Ωlink is
+P
+
+H
+
+link
+
+(A) :=
+
+DG D
+d X
+XX
+
+Lµ,a,y (A), M link (A) V ⊥
+0
+
+y∈Λ µ=1 a=1
+
+−1
+
+E
+
+Lµ,a,y (A) .
+
+(14)
+
+Theorem 4.2 (Global Convexity, Quadratic Coercivity, and Weak-Field Limit of H link ). For
+every L ≥ 3, d ≥ 2, Nc ≥ 2, and g > 0:
+(a) Global convexity and exact Hessian: H link (A) ≥ 0 is smooth, Plink -invariant
+(H link (Plink A) = H link (A)), and globally convex on Ωlink , with second directional derivative
+along any B ∈ AT :
+D2 H link (A)[B, B] = 2
+
+X
+
+(M link (A))−1/2 Lµ,a,y (B)
+
+y,µ,a
+
+ 2
+
+− W link (B)(M link (A))−1 Lµ,a,y (A)
+
+2
+
+≥ 0. (15)
+
+(b) Non-perturbative, volume-uniform global quadratic coercivity: On all of Ωlink ,
+H link (A) ≥
+
+d
+
+g 2 Nc X X
+g 2 Nc
+∥Aµ (x)∥22 =
+∥s∥22 + ∥A⊥ ∥22 .
+2d(d + 1) x∈Λ µ=1
+2d(d + 1)
+
+(16)
+
+(c) Exact weak-field quadratic form (zero IR divergence in all d ≥ 2): Around
+A = 0,
+1 − 1/N X
+H link (A) = g 2 Nc
+∥Aµ (x)∥22 + O(g 3 ∥A∥32 ).
+(17)
+d
+x,µ
+11
+
+Proof. (a) Since M link (A) ≻ 0 on V0⊥ and both M link (A) and Lµ,a,y (A) are affine in A, the
+Schur-complement equivalence
+⟨Lµ,a,y (A), (M
+
+link
+
+−1
+
+(A))
+
+Lµ,a,y (A)⟩ ≤ t ⇐⇒
+
+M link (A)
+Lµ,a,y (A)T
+
+Lµ,a,y (A)
+t
+
+!
+
+⪰0
+
+exhibits the epigraph of each summand as a convex spectrahedron, proving convexity directly.
+Differentiating f (t) = ⟨L(A+tB), M (A+tB)−1 L(A+tB)⟩ twice using (M −1 )′ = −M −1 M ′ M −1
+and L′′ = M ′′ = 0 gives
+f ′′ (0) = 2⟨L′ , M −1 L′ ⟩ − 4⟨L′ , M −1 M ′ M −1 L⟩ + 2⟨L, M −1 M ′ M −1 M ′ M −1 L⟩
+= 2∥M −1/2 (L′ − M ′ M −1 L)∥22 ≥ 0,
+which is (15). Under P ,
+(P Lµ,a,y (A))c (x) = gf abc Abµ (y)(δ−x,y+µ̂ − δ−x,y ) = [Lµ,a,−y−µ̂ (Plink A)]c (x),
+so (6) gives H link (Plink A) = H link (A) after reindexing y ′ = −y − µ̂.
+1
+(b) By Theorem 3.2, 0 ≺ M link (A)|V ⊥ ≺ 4d(d + 1)1, so (M link (A))−1 ≻ 4d(d+1)
+1.
+0
+P
+2
+2
+abc
+b
+2
+Since ∥δy+µ̂ − δy ∥2 = 2 and a,c (f Aµ (y)) = Nc ∥Aµ (y)∥2 , summing over y, µ, a gives
+P
+P
+2
+2
+2
+y,µ,a ∥Lµ,a,y (A)∥2 = 2g Nc
+y,µ ∥Aµ (y)∥2 , and dividing by 4d(d + 1) yields (16).
+ˆ ⊗ 1 at leading order, the site dipole ey,µ (x) =
+(c) Replacing M link (A) by M0 = −∆
+δx,y+µ̂ − δx,y has Fourier transform |ẽy,µ (q)|2 = |e−iqµ − 1|2 /N = q̂µ2 /N . By cubic symmetry,
+2
+Pd
+q̂µ
+N −1
+ˆ −1 ey,µ ⟩ = 1 P
+, which gives (17) identically.
+q̂ 2 = q̂ 2 implies ⟨ey,µ , (−∆)
+2 =
+µ=1 µ
+
+N
+
+q̸=0 q̂
+
+dN
+
+(On L = 3, d = 2, SU(2) with unit zero-mode ∥s∥2 = 1, g = 1, exact symbolic verification
+link = 8/9, exact nonlinear H link (A ) = 41232/46117 > 1/6, and strict midpoint
+confirms Hweak
+1
+convexity gap 321598405/716381478 > 0.)
+Theorem 4.3 (Brascamp–Lieb Propagator Bounds for Log-Concave GZ and RGZ Measures).
+Fix L ≥ 3, d ≥ 2, Nc ≥ 2, g > 0, p > 0, γ ≥ 0, and mA ≥ 0, and consider the probability
+measure on Ωlink ⊂ AT :
+dµp,γ,mA (A) :=
+
+ 1
+
+1 ′
+ˆ + m2 )A⟩ − γ H link (A) 1 link (A) dA. (18)
+(det M link (A))p exp − ⟨A, (−∆
+Ω
+A
+Z
+2
+
+(a) Well-posedness, strict log-concavity, and zero mean: Because Ωlink is bounded
+(Theorem 3.2), 0 < Z < ∞ for all p > 0, γ ≥ 0, mA ≥ 0. The measure µp,γ,mA is strictly
+log-concave on Ωlink , and E[Ãaµ (k)] = 0 for every k ∈ Λ∗ .
+(b) Nonzero-momentum IR suppression (mA ≥ 0): For every k ∈ Λ∗ \ {0},
+D(k) ≤
+
+1
+k̂ 2 + m2A
+
+.
+
+(19)
+
+(c) Volume-uniform D(0) bound for Refined GZ (mA > 0): Whenever mA > 0,
+D(0) ≤
+
+d
+(d − 1) m2A
+
+∀L ≥ 3, d ≥ 2, Nc ≥ 2, g > 0, γ ≥ 0, p > 0.
+
+(20)
+
+(d) Canonical horizon-ensemble energy bound (mA = 0, γ > 0): If γ is tuned so
+that E[H link (A)] = h0 dDG N (with fixed horizon density h0 > 0), then (16) yields the
+volume-uniform field-variance bound
+
+1 X 
+d−1 X
+2d2 (d + 1)DG h0
+E ∥Aµ (x)∥22 =
+D(k) ≤
+.
+N x,µ
+N k∈Λ∗
+g 2 Nc
+
+12
+
+(21)
+
+Proof. (a) Since Ωlink is bounded and open (Theorem 3.2) and the integrand is strictly positive,
+bounded, and continuous on Ωlink (vanishing on ∂Ωlink ), 0 < Z < ∞. By Theorems 2.3(b)
+ˆ + m2 )A⟩ is
+and 4.2(a), the potential V (A) = −p ln det′ M link (A) + γH link (A) + 12 ⟨A, (−∆
+A
+smooth and strictly convex on Ωlink . Lattice translations x 7→ x + z leave µp,γ,mA invariant
+and multiply Ãaµ (k) by eik·z , forcing E[Ãaµ (k)] = 0 for all k ̸= 0; for k = 0, Plink -invariance
+(Theorems 2.3(c) and 4.2(a)) sends s 7→ −s, forcing E[s] = 0.
+(b)–(c) Because W (A) := −p ln det′ M link (A)+γH link (A) is smooth and convex on Ωlink , its
+link . To apply the Brascamp–Lieb
+ˆ + m2 )
+Hessian satisfies ∇2 V (A) ⪰ (−∆
+A AT everywhere in Ω
+inequality [4, Thm. 4.1] rigorously without boundary terms, approximate µp,γ,mA by the
+interior-exhaustion family dµε ∝ e−Vε (A) 1Ωε (A) dA on Ωε = {A ∈ AT : M link (A)|V ⊥ ≻ ε1}
+0
+with Vε (A) = V (A) − ε ln det′ (M link (A) − ε1), whose density is C ∞ , strictly log-concave, and
+ˆ + m2 )|A . Applying Brascamp–Lieb to
+vanishes to all orders needed on ∂Ωε with ∇2 Vε ⪰ (−∆
+T
+A
+any centered real linear coordinate functional ℓ(A) and letting ε ↓ 0 by dominated convergence
+ˆ + m2 )−1 ∇ℓ⟩.
+(using boundedness of Ωlink ) yields Var(ℓ(A)) ≤ ⟨∇ℓ, (−∆
+A
+• For k ̸= 0, summing over an orthonormal real basis of the (d−1)DG -dimensional transverse
+P
+G
+fiber at momentum k gives E[ µ,a |Ãaµ (k)|2 ] ≤ (d−1)D
+2 , proving (19).
+2
+k̂ +mA
+
+• For k = 0 and mA > 0, there are K = dDG unconstrained zero-mode coordinates
+si , each with Var(si ) ≤ m−2
+A (equivalently via Prékopa marginalization [18], Veff (s) =
+1 2
+2 +W (s) with W
+m
+∥s∥
+convex and even on projs (Ωlink ), so ∇2s Veff ⪰ m2A IK ), yielding
+eff
+eff
+2
+2 A
+P
+K
+d
+1
+D(0) = (d−1)D
+i=1 Var(si ) ≤ (d−1)m2 .
+G
+A
+
+(d) Taking the expectation of (16) and substituting E[H link (A)] = h0 dDG N immediately
+gives (21).
+Remark 4.4 (Why Unregularized (mA = 0, γ = 0) Quadratic GZ in d ≥ 3 Remains Open).
+ˆ vanishes on A0 , so Theorem 4.3(b)
+For mA = 0, γ = 0 in d ≥ 3, the kinetic Hessian −∆
+2
+bounds D(k) ≤ 1/k̂ for k ̸= 0 while leaving D(0) bounded only by the deterministic horizon
+bound (11) (O(Ld−2 /g 2 )). Proving whether the unregularized quadratic GZ measure satisfies
+a volume-uniform O(1/g 2 ) bound in d ≥ 3 requires controlling the non-perturbative marginal
+′′ (s) uniformly in L without the invalid cumulant and thermodynamic-limit steps of
+Hessian Veff
+Version 1, which we adjudicate next.
+
+5
+
+Complete Analytic Adjudication of Version 1
+
+5.1
+
+Horizon-Boundary Moment Dichotomy and Jacobi-Minor Cancellation
+
+Version 1 Lemma 14 claimed an L-uniform bound on the cumulants κn (hi ) of hi (A) =
+−∂si ln det′ M (A) = − Tr(M (A)−1 Wi ) under the conditional fiber measure
+′
+
+1
+
+ˆ
+
+ν0 (dA⊥ ) ∝ det M (0, A⊥ ) e− 2 ⟨A⊥ ,(−∆)A⊥ ⟩ 1Ω|s=0 dA⊥ .
+The following theorem proves that Lemma 14 fails catastrophically at p = 1 while explaining
+′′ (0) finite.
+the exact algebraic mechanism that nevertheless keeps Veff
+Theorem 5.1 (Horizon-Boundary Moment Dichotomy and Jacobi-Minor Cancellation). Let
+L ≥ 3, d ≥ 2, Nc ≥ 2, p > 0, and let ν0,p be the s = 0 fiber measure of (18) (γ = 0).
+(a) Boundary moment dichotomy: Suppose ∂Ωlink |s=0 contains a smooth codimension1 point A∗ at which the lowest eigenvalue λ1 (A∗ ) = 0 of M link (0, A∗ )|V ⊥ is simple
+0
+(λ2 (A∗ ) > 0) with normalized eigenvector ψ1 satisfying ⟨ψ1 , Wi ψ1 ⟩ ̸= 0. Then for every
+q > 0,
+
+
+Eν0,p |hi |q < ∞ ⇐⇒ q < p + 1.
+(22)
+13
+
+In particular, for the physical Faddeev–Popov weight p = 1, Varν0,1 (hi ) = +∞ identically,
+refuting Version 1 Lemma 14.
+(b) Explicit simple-eigenvalue witness on L = 3, d = 2, SU(2): Setting A3dir,1 (x) =
+v0 (x2 ), A1dir,2 (x) = v1 (x1 ), A2dir,2 (x) = 12 v2 (x1 ) with v0 = (1, −1, 0), v1 = (1, 0, −1),
+v2 = (0, 1, −1) defines a transverse s = 0 direction whose first horizon crossing A∗ = t∗ Adir
+(t∗ ≈ 3.590410) has simple zero eigenvalue (λ2 (A∗ ) ≈ 0.658987 > 0) and ⟨ψ1 , Ws3 ψ1 ⟩ ≈
+1
+−0.118289 ̸= 0, verifying hypothesis (a).
+′′ (0): Although both terms in the formal
+(c) Jacobi-minor singularity cancellation in Veff
+′′
+−1
+covariance identity Veff (0)ii = Eν0,1 [Tr((M Wi )2 )] − Varν0,1 (hi ) diverge as ∞ − ∞ for
+p = 1, their difference is given by the smooth polynomial numerator
+′
+
+−∂s2i det M link (A) =
+
+
+
+X
+
+|⟨ψn , Wi ψm ⟩|2 − ⟨ψn , Wi ψn ⟩⟨ψm , Wi ψm ⟩
+
+1≤n̸=m≤r
+
+ Y
+
+λk (A),
+
+k̸=n,m
+
+(23)
+
+′′ (0) < ∞.
+in which every 1/λ21 singularity cancels identically, ensuring 0 < Veff
+ii
+
+Proof. (a) Near a smooth point A∗ ∈ ∂Ωlink |s=0 with simple λ1 (A∗ ) = 0 < λ2 (A∗ ), analytic
+perturbation theory gives λ1 (A⊥ ) = c τ + O(τ 2 ) (c > 0) in the inward normal distance τ > 0
+Q
+to ∂Ωlink |s=0 , while k≥2 λk (A⊥ ) and the Gaussian weight remain strictly positive and smooth
+on a tubular neighborhood U × (0, ε) of A∗ . Meanwhile,
+hi (0, A⊥ ) = −
+
+⟨ψ1 , Wi ψ1 ⟩ X ⟨ψk , Wi ψk ⟩
+⟨ψ1 , Wi ψ1 ⟩
+−
+=−
++ O(1).
+λ1
+λk
+cτ
+k≥2
+
+Hence the local integral of (det′ M link )p |hi |q behaves as 0ε τ p−q dτ , which diverges if and only
+if q ≥ p + 1. (Conversely, since det′ M link vanishes at least linearly on ∂Ωlink and hi is bounded
+by C/λ1 while the codimension-m0 strata with multiplicity m0 ≥ 2 have det′ M link ∼ τ m0 and
+are even more integrable, Eν0,p [|hi |q ] < ∞ whenever q < p + 1.)
+(b) Because Adir,1 depends only on x2 and Adir,2 depends only on x1 , with zero sums along
+−1/2
+−1/2
+each coordinate, Adir ∈ A⊥ identically. Direct diagonalization of M0
+(−W link (Adir ))M0
+on V0⊥ yields a strictly largest simple eigenvalue µmax = 1/t∗ separated from the second
+eigenvalue by 0.041067, with λ2 (A∗ ) ≈ 0.658987 and ⟨ψ1 , Ws3 ψ1 ⟩ ≈ −0.118289 ̸= 0.
+1
+(c) Differentiating det′ M (s) = exp(ln det′ M (s)) twice gives
+R
+
+′
+
+′
+
+∂s2i det M = (det M ) (Tr(M −1 Wi ))2 − Tr((M −1 Wi )2 ) .
+
+
+
+
+Expanding in the eigenbasis {ψn , λn }rn=1 of M (0, A⊥ ) yields
+X w
+n
+
+
+nn 2
+
+λn
+
+−
+
+X |wnm |2
+n,m
+
+λn λm
+
+=
+
+X wnn wmm − |wnm |2
+n̸=m
+
+λn λm
+
+,
+
+2 /λ2 cancel identically; multiplying by − det′ M = −
+where the diagonal n = m terms wnn
+n
+k λk
+produces (23), which is a polynomial in A⊥ and hence integrable over the bounded domain
+Ωlink |s=0 .
+
+Q
+
+5.2
+
+Exact Lattice Sum Identities, d = 3 Sign Flip (L∗ (3) = 42), and IR
+Scaling
+
+Define the three lattice momentum sums (for any fixed axis µ, by cubic symmetry):
+I1 (L) :=
+
+1 X 1
+,
+N q̸=0 q̂ 2
+
+sin qµ
+1
+I˜1 (L) :=
+,
+N q̸=0 (q̂ 2 )2
+X
+
+14
+
+2
+
+Sv1 (L) :=
+
+1 X q̂µ2 cos qµ
+.
+N q̸=0 (q̂ 2 )2
+
+Theorem 5.2 (Exact Lattice Sums, d = 3 Sign Flip, and IR Tree Scaling). (a) Exact
+finite-lattice identity: For every L ≥ 2 and every d ≥ 1,
+I1 (L)
+Sv1 (L) = 2I˜1 (L) −
+.
+d
+
+(24)
+
+In particular, at L = 3, d = 2: I1 (3) = 2/9, I˜1 (3) = 1/36, and Sv1 (3) = −1/18.
+(b) Exact infinite-volume IBP identity and d = 3 sign flip at L∗ (3) = 42: In d = 2,
+1
+I˜1 (L) = 4π
+ln L + O(1) → +∞ and Sv1 (L) → +∞. For every d ≥ 3, integration by parts
+on [−π, π]d yields
+1
+1
+I˜1 (∞) = I1 (∞) − ,
+2
+4d
+
+d−1
+1
+I1 (∞) − ,
+d
+2d
+
+Sv1 (∞) =
+
+(25)
+
+where I1 (∞) is the d-dimensional Watson integral [21]. Thus Sv1 (∞) > 0 ⇐⇒ I1 (∞) >
+1
+2(d−1) :
+(3)
+(3)
+(3)
+• In d = 3, I1 (∞) ≈ 0.252731010 > 14 , so I˜1 (∞) ≈ 0.043032172 and Sv1 (∞) =
+(3)
+
+4I1 (∞)−1
+≈ +0.001820673 > 0. Consequently, the negativity reported in Version 1
+6
+Remark 18(ii) is a finite-volume artifact in d = 3: Sv1 (L) flips sign between L = 41
+(−1.6024 × 10−5 ) and L∗ (3) = 42 (+2.7755 × 10−5 ).
+(4)
+(4)
+(4)
+• In d = 4, I1 (∞) ≈ 0.154933390 < 16 , so I˜1 (∞) ≈ 0.014966695 and Sv1 (∞) ≈
+
+−0.008799957 < 0 persists for all L ≥ 2.
+
+(c) Exact IR scaling of tree-level zero-mode traces (refuting Version 1 Eq. (14)):
+Along any nonzero unit zero mode s ∈ RK , the 2m-th term (m ≥ 2) of − ln det′ (I +
+M0−1 W link (s, 0)) satisfies
+
+
+
+
+
+
+
+
+1 X sin2m q1 
+1
+TrV ⊥ (M0−1 W link (s, 0))2m = Θ m
+= Θ Lm(2−d) = Θ N m(2/d−1) .
+2
+2m
+0
+2m
+N q̸=0 (q̂ )
+
+(26)
+Since m(d − 2) < d(m − 1) ⇐⇒ d < 2m, this strictly exceeds Version 1 Eq. (14)’s
+claimed O(N −(m−1) ) whenever d = 2 (Θ(1) for all m ≥ 2), d = 3 (Θ(N −2/3 ) for m = 2),
+or d = 4 (Θ(N −m/2 ) for all m ≥ 3).
+Proof. (a) With u = q̂µ2 = 4 sin2 (qµ /2), we have cos qµ = 1 − u/2 and sin2 qµ = u(1 − u/4),
+whence q̂µ2 cos qµ = u(1 − u/2) = 2u(1 − u/4) − u = 2 sin2 qµ − q̂µ2 . Dividing by (q̂ 2 )2 , averaging
+P
+1 P
+2
+over q =
+̸ 0, and using cubic symmetry N1 q̸=0 q̂µ2 /(q̂ 2 )2 = dN
+q̸=0 1/q̂ = I1 (L)/d proves (24).
+2
+2
+2
+2
+4
+(b) In d = 2, sin q1 /(q̂ ) ∼ q1 /|q| around q = 0, whose integral over 2π
+L ≤ |q| ≤ π diverges
+2 sin qµ
+1
+1
+1
+1
+as 2π · 2 ln L = 4π ln L. For d ≥ 3, ∂qµ (− q̂2 ) = (q̂2 )2 , so integrating by parts on [−π, π]d (the
+boundary terms vanish by 2π-periodicity and the q = 0 singularity is integrable since d ≥ 3)
+yields
+1
+I˜1 (∞) =
+2
+
+Z
+
+1
+2
+
+Z
+
+=
+
+using cubic symmetry
+
+dd q
+1
+sin qµ ∂qµ − 2
+d
+q̂
+[−π,π]d (2π)
+
+
+
+
+=
+
+1
+2
+
+dd q cos qµ
+d
+q̂ 2
+[−π,π]d (2π)
+
+Z
+
+dd q 1 − q̂µ2 /2
+I1 (∞)
+1
+=
+− ,
+d
+2
+q̂
+2
+4d
+[−π,π]d (2π)
+
+R q̂µ2
+q̂ 2
+
+= d1 . Substituting into (24) gives (25). Exact 25-digit SymPy
+(3)
+
+evaluation via octahedral folding (Suite 7 of [9]) confirms Sv1 (41) = −1.6024075 × 10−5 < 0
+(3)
+and Sv1 (42) = +2.7755347 × 10−5 > 0, pinning down L∗ (3) = 42.
+15
+
+(c) For s along axis 1 and a single color, the zero-mode vertex (4) is diagonal in momentum
+with eigenvalues ± √gN sin(q1 ) times the nonzero eigenvalues of i ad(s1 ). Thus the single lowest
+
+−m ( 2π )2m /( 2π )4m ) = Θ(Lm(2−d) ), while
+axial mode q = ( 2π
+L , 0, . . . , 0) alone contributes Θ(N
+L
+L
+the full sum over |q| ≥ 2π/L is dominated by the IR shell |q| ∼ 1/L whenever 2m > d,
+establishing (26).
+
+5.3
+
+Exact O(g 4 ) Two-Loop Fluctuation Curvature Shift
+
+Version 1 Theorem 5 asserted that integrating out A⊥ produces an O(N −1 ) correction to
+′′ (0) = m2 (L) + O(N −1 ) = g 2 N I˜ (∞) + o(1). We now compute the exact
+Veff (s), leaving Veff
+c 1
+0
+4
+O(g ) fluctuation shift in closed form and prove it does not vanish as N → ∞.
+Theorem 5.3 (Exact O(g 4 ) Two-Loop Fluctuation Curvature Shift). For the quadratic Gribov–
+Zwanziger measure (18) (p = 1, γ = 0, mA = 0) with M link (A) on (Z/LZ)d (L ≥ 3, d ≥
+′′ (0) = m2 (L)I
+2, Nc ≥ 2), the weak-coupling expansion of the marginal curvature Veff
+K is
+eff
+2
+2
+2
+6
+4
+˜
+meff (L) = g Nc I1 (L) + ∆meff,g4 (L) + O(g ), where the exact O(g ) fluctuation shift is
+
+
+
+
+X
+g 4 Nc2
+2 sin2 q1
+sin q1 sin p1
+
+ K(q, p),
+∆m2eff,g4 (L) =
++
+2
+2
+2
+N q,p∈Λ∗ \{0} (q̂ 2 )3 p̂2 (q
+2
+2
+2
+2
+\
+\
+− p)
+2(q̂ ) (p̂ ) (q − p)
+
+(27)
+
+q̸=p
+
+with the exact nonnegative closed-form transverse vertex kernel
+K(q, p) :=
+
+d
+X
+µ=1
+
+sin
+
+2
+
+
+
+qµ + pµ
+2
+
+
+
+−
+
+(p̂2 − q̂ 2 )2
+\
+4 (q
+− p)
+
+2
+
+≥ 0.
+
+(28)
+
+Furthermore:
+11
+1
+23
++ 11664
+= 11664
+>
+(a) Exact rational witness (L = 3, d = 2, SU(2)): ∆m2eff,g4 (3)/g 4 = 5832
+0, verified identically in both position space and Fourier space.
+
+(b) Infrared power counting (2d − 6) and refutation of Version 1 Theorem 5: As
+L → ∞, ∆m2eff,g4 (L) diverges as Θ(L2 ) in d = 2, diverges logarithmically as Θ(ln L) in
+d = 3, and converges in d = 4 to a strictly positive O(1)-in-N limit c4 Nc2 g 4 > 0 (not
+O(N −1 )), refuting Version 1’s exact thermodynamic-limit formula for fixed g > 0.
+Proof. Write M0−1 W link (s, A⊥ ) = X + Y with X = si X1 (X1 = M0−1 Wsi , preserving momentum q) and Y = M0−1 W link (0, A⊥ ) (shifting momentum by k = q − p =
+̸ 0). Since A⊥
+2
+−1
+ˆ
+is centered Gaussian with covariance (−∆) PT (k) (up to exponentially small O(e−c/g )
+boundary truncation on Ωlink , which vanishes to all perturbative orders in g), expanding
+ln det′ (I + X + Y ) = − 12 Tr(X 2 ) − 21 Tr(Y 2 ) + Tr(XY 2 ) − Tr(X 2 Y 2 ) − 12 Tr(XY XY ) + · · ·
+(note Tr(X) = Tr(Y ) = Tr(XY ) = Tr(X 2 Y ) = 0 by color tracelessness and momentum
+conservation) gives
+′
+
+Veff (s) = − ln EA⊥ eln det (I+X+Y )
+
+1 
+= Veff (0) + s2i Tr(X12 ) + 2EA⊥ [Tr(X12 Y 2 )] + EA⊥ [Tr(X1 Y X1 Y )] + O(g 6 s2i , s4i ),
+2
+
+
+
+
+because 21 Tr(X 2 ) is deterministic and (Tr(XY 2 ))2 = O(g 6 s2i ).
+P
+In Fourier space, [W link (A)](q,a),(p,c) = √gN µ,b (Jb )ac Ãbµ (q −p)Vµ (q, p), where Jb = i ad(T b )
+P
+P
+are Hermitian adjoint generators satisfying Tr(Ja Jb ) = Nc δab , b Jb2 = Nc I, b Tr(Jb20 Jb2 ) =
+P
+P
+P
+Nc2 , and b Tr(Jb0 Jb Jb0 Jb ) = 12 Nc2 (since b Jb Jb0 Jb = Nc Jb0 + 2i b,e f bb0 e [Je , Jb ] = 12 Nc Jb0 ),
+and the Hermitian vertex factor is Vµ (q, p) := − 2i (eipµ − e−iqµ ) (reducing to Vµ (q, q) = sin qµ
+at p = q). Using the transverse Gaussian propagator E[Ãbµ (k)Ãdν (−k)] = δ bd PT (k)µν /k̂ 2 with
+16
+
+PT (k)µν = δµν − eµ (k)∗ eν (k)/k̂ 2 and eµ (k) := 1 − e−ikµ (k = q − p), the Wick contraction
+factor is
+K(q, p) :=
+
+X
+
+Vµ (q, p)PT (k)µν Vν (q, p)∗ = ∥V (q, p)∥22 −
+
+|⟨e(k), V (q, p)⟩|2
+
+Direct algebra yields |Vµ (q, p)|2 = 41 |eipµ − e−iqµ |2 = sin2
+
+≥ 0.
+
+k̂ 2
+
+µ,ν
+qµ +pµ 
+and
+2
+
+i
+i
+eµ (q − p)∗ Vµ (q, p) = − (1 − ei(qµ −pµ ) )(eipµ − e−iqµ ) = i(cos qµ − cos pµ ) = (p̂2µ − q̂µ2 ),
+2
+2
+so ⟨e(k), V (q, p)⟩ = 2i (p̂2 − q̂ 2 ), proving (28) and (27).
+2
+2
+\
+\
+Because K(p, q) = K(q, p) ≥ 0 and (p
+− q) = (q
+− p) , symmetrizing (27) under q ↔ p
+
+yields
+
+∆m2eff,g4 (L) =
+
+K(q, p)
+g 4 Nc2 X
+3 2
+1
+2
+2
+> 0,
+2 4 (uq + up ) + 4 (uq + up )
+N 2 q,p̸=0 q̂ 2 p̂2 (q
+\
+− p)
+
+
+
+
+sin q1
+,
+q̂ 2
+
+uq :=
+
+q̸=p
+
+(29)
+which is pointwise nonnegative and strictly positive on a full-measure open set of (q, p). For
+small q, p, V (q, p) ≈ 12 (q + p) and PT (q − p)(q + p) = 2PT (q − p)q, so K(q, p) ∼ |q|2 sin2 θq,q−p ,
+2 ·q 2
+1
+giving integrand scaling q6 pq2 (q−p)
+2 = q 2 p2 (q−p)2 with IR power count 2d − 6. Hence the double
+sum diverges as Θ(L2 ) (d = 2) and Θ(ln L) (d = 3), and converges in d = 4 to a strictly
+positive finite integral c4 Nc2 g 4 > 0 by (29) (see Figure 2(b)).
+(b) Non-Vanishing O(g4) Fluctuation Curvature Shift
+
+0.000
+
+L * (3) = 42
+
+d = 2: Θ(L 2) IR growth
+d = 3: Θ(ln L) IR growth
+d = 4: → c4 > 0 (non-vanishing!)
+
+10−2
+
+4
+
+−0.005
+
+2
+4 2
+Two-loop shift Δmeff,
+g (L)/(g Nc )
+
+Forward-difference curvature sum Sv1(L)
+
+(a) Exact d = 3 Sign Flip vs. d = 4 Negativity of Sv1(L)
+
+−0.010
+−0.015
+
+d = 3: flips sign at L * (3) = 42
+d = 4: remains negative
+d = 3 limit +0.001821
+d = 4 limit −0.008800
+
+−0.020
+10
+
+20
+
+30
+
+40
+
+Lattice extent L
+
+50
+
+60
+
+10−3
+23
+Exact 46656
+(L = 3, d = 2)
+
+10−4
+3
+
+4
+
+5
+
+6
+
+7
+
+Lattice extent L
+
+8
+
+9
+
+10
+
+Figure 2: (a) Exact finite-volume sign flip of Sv1 (L) in d = 3 at L∗ (3) = 42 (converging to
++0.001821) vs. persistent negativity in d = 4 (Theorem 5.2(b)). (b) Non-vanishing O(g 4 ) twoloop curvature shift ∆m2eff,g4 (L)/(g 4 Nc2 ) across d = 2, 3, 4 (Theorem 5.3), refuting Version 1’s
+O(N −1 ) thermodynamic-limit formula.
+
+6
+
+Universal Spectral-Positivity No-Go Theorems for GZ and
+RGZ
+
+We now establish why neither a vanishing zero-momentum gluon propagator D(0) = 0
+(Gribov–Zwanziger scaling [24]) nor a finite nonzero propagator 0 < D(0) < ∞ (Refined
+Gribov–Zwanziger decoupling [8]) can ever establish an Osterwalder–Schrader (OS) Hilbertspace mass gap [16].
+17
+
+Consider the general two-parameter Euclidean RGZ propagator [19, 8] with Gribov parameter λ > 0 and condensate masses M 2 , m2 ≥ 0:
+DRGZ (p) :=
+
+p2 + M 2
+,
+p4 + (M 2 + m2 )p2 + λ4 + M 2 m2
+
+(30)
+
+∞ dp0 ip0 t
+and its zero-spatial-momentum Euclidean Schwinger function C(t) := −∞
+DRGZ (p0 , 0)
+2π e
+(t ≥ 0). Under Osterwalder–Schrader
+reflection positivity, C(t) must be the Laplace transform
+R
+of a non-negative measure, C(t) = 0∞ e−ωt dσ(ω) (σ ≥ 0), which requires every n × n Hankel
+matrix Hn (τ ) := [C((j + k)τ )]0≤j,k<n to be positive semidefinite for all τ > 0 (in particular
+C(t) ≥ 0 and det H2 (τ ) = C(0)C(2τ ) − C(τ )2 ≥ 0).
+
+R
+
+Theorem 6.1 (Universal Three-Regime Spectral-Positivity No-Go Theorem for RGZ). For
+every λ > 0 and every M 2 , m2 ≥ 0, the RGZ propagator (30) fails Osterwalder–Schrader
+reflection positivity and admits no non-negative Källén–Lehmann spectral density. Specifically,
+writing Q(u) := u2 − (M 2 + m2 )u + (λ4 + M 2 m2 ), the exact identity Q(M 2 ) = λ4 > 0 partitions
+parameter space into three exhaustive positivity-violating regimes (Figure 3):
+(I) Complex-conjugate poles (|M 2 − m2 | < 2λ2 ): The discriminant (M 2 − m2 )2 − 4λ4
+is strictly negative, so Q(u) has complex-conjugate roots r± = α ± iβ (β > 0), and C(t)
+oscillates and takesR strictly negative values for infinitely many t > 0. In the GZ scaling
+∞
+limit M = m = 0, −∞
+C(t) dt = DGZ (0) = 0 while C(0) > 0, directly forcing C(t) < 0
+P
+(and identically on any finite periodic lattice of extent L ≥ 2, L−1
+t=0 CL (t) = DL (0) = 0
+with CL (0) > 0 forces mint CL (t) < 0).
+(II) Real poles with negative light-pole residue (M 2 ≤ m2 −2λ2 ): The roots 0 < r− ≤ r+
+√
+satisfy M 2 < r− ≤ r+ . For distinct roots (M 2 < m2 − 2λ2 , ω± = r± ), partial fractions
+2
+
+2
+
+r+ −M
+−r−
++
+−
+give DRGZ (p) = p2R+r
++ p2R+r
+with R− = M
+r+ −r− < 0, R+ = r+ −r− > 1, and
+−
++
+
+C(t) = R̃− e−ω− t + R̃+ e−ω+ t ,
+
+R̃± :=
+
+R±
+,
+2ω±
+
+C(0) =
+
+ω− ω+ + M 2
+> 0.
+2ω− ω+ (ω− + ω+ )
+
+2
+
+(r+ −M )
+1
+Hence C(t) crosses zero uniquely at t∗ = ω+ −ω
+ln ωω−
+2 > 0 and satisfies C(t) < 0
+−
++ (r− −M )
+2
+2
+2
+for all t > t∗ . (At the double
+pole M = m − 2λ , r = ω 2 = m2 − λ2 > M 2 and
+ −ωt
+1
+2
+2
+2
+C(t) = 4ω3 (ω + M ) − λ ωt e
+< 0 for all t > (ω 2 + M 2 )/(λ2 ω).)
+
+(III) Real poles with positive C(t) yet negative 2 × 2 OS Hankel determinant (M 2 ≥
+m2 + 2λ2 ): Here 0 < r− ≤ r+ < M 2 , so R− > 1 and R+ < 0. Even though C(t) > 0
+and decays exponentially for all t ≥ 0, the exact 2 × 2 Osterwalder–Schrader Hankel
+determinant is strictly negative for every τ > 0:
+!
+
+C(0) C(τ )
+det H2 (τ ) = det
+C(τ ) C(2τ )
+
+2
+
+λ4 e−ω− τ − e−ω+ τ
+=−
+<0
+4ω− ω+ (r+ − r− )2
+4 2
+
+(M 2 > m2 +2λ2 ), (31)
+
+√
+
+with exact double-pole limit det H2 (τ ) = − λ16rτ2 e−2 rτ < 0 at M 2 = m2 + 2λ2 .
+Proof. Direct expansion gives Q(M 2 ) = M 4 − (M 2 + m2 )M 2 + (λ4 + M 2 m2 ) = λ4 > 0 and
+discriminant ∆Q = (M 2 + m2 )2 − 4(λ4 + M 2 m2 ) = (M 2 − m2 )2 − 4λ4 .
+Regime I: When |M 2 −m2 | < 2λ2 , ∆Q < 0, so Q(u) has complex-conjugate roots r± = α±iβ
+(β > 0) and residue calculus yields C(t) = 2 Re(R̃e−ωt ) with Im ω =
+̸ 0, which changes
+sign on every half-period π/| Im ω|. For the discrete sum rule on Z/LZ, if CL (0) > 0 and
+P
+PL−1
+CL (0) + L−1
+t=1 CL (t) = DL (0) = 0, then
+t=1 CL (t) = −CL (0) < 0, so at least one CL (t) < 0.
+Regimes II & III (distinct real poles |M 2 − m2 | > 2λ2 ): Since r− + r+ = M 2 + m2 > 0
+and r− r+ = λ4 + M 2 m2 > 0, both roots are strictly positive, 0 < r− < r+ . Because
+18
+
+(M 2 − r− )(M 2 − r+ ) = Q(M 2 ) = λ4 > 0, M 2 cannot lie in [r− , r+ ], and the residue product is
+universally negative:
+R− R+ =
+
+(M 2 − r− )(r+ − M 2 )
+λ4
+=−
+< 0.
+2
+(r+ − r− )
+(r+ − r− )2
+
+ipt
+
+∞ dp e
+1 −ω|t|
+Using −∞
+, we obtain C(t) = R̃− e−ω− t + R̃+ e−ω+ t with R̃± = R± /(2ω± ).
+2π p2 +ω 2 = 2ω e
+Computing the 2 × 2 Hankel determinant gives the exact algebraic identity
+
+R
+
+C(0)C(2τ ) − C(τ )2 = (R̃− + R̃+ )(R̃− e−2ω− τ + R̃+ e−2ω+ τ ) − (R̃− e−ω− τ + R̃+ e−ω+ τ )2
+2
+
+= R̃− R̃+ e−ω− τ − e−ω+ τ ,
+which substitutes R̃− R̃+ = R− R+ /(4ω− ω+ ) to prove (31) in both Regimes II and III!
+2
+
+2
+
++
+= r− +r
+, forcing M 2 < r− < r+ , R− < 0, and
+• If M 2 < m2 − 2λ2 , then M 2 < M +m
+2
+2
+R+ > 1. Moreover,
+
+ω− (r+ − M 2 ) − ω+ (r− − M 2 ) = (ω+ − ω− )(ω− ω+ + M 2 ) > 0,
+2
+
+ω+ +M
+so C(0) = 2ω−ω−
+ω+ (ω− +ω+ ) > 0 and R̃+ > |R̃− |, giving the unique positive zero crossing t∗
+and C(t) < 0 for all t > t∗ .
++
+• If M 2 > m2 + 2λ2 , then M 2 > r− +r
+, forcing r− < r+ < M 2 , R− > 1, and R+ < 0.
+2
+Since ω− < ω+ and R− + R+ = 1, we have R̃− + R̃+ > (R− + R+ )/(2ω+ ) > 0, and hence
+C(t) ≥ (R̃− + R̃+ )e−ω+ t > 0 for all t ≥ 0, yet (31) proves det H2 (τ ) < 0 for every τ > 0.
+√
+√
+Finally, taking ω+ → ω− = r in (31)√ using r+ − r− = (ω+ − ω− )(ω+ + ω− ) ∼ 2 r(ω√
++ − ω− )
+4 2
+and e−ω− τ − e−ω+ τ ∼ τ (ω+ − ω− )e− rτ gives the exact double-pole limit − λ16rτ2 e−2 rτ < 0
+(verified directly via SymPy limit in Suite 6 of [9]).
+
+(a) Universal RGZ Spectral-Positivity No-Go Diagram (λ > 0)
+Regime II
+R− < 0
+C(t) < 0 for t > t
+
+5
+
+*
+
+4
+
+Regime I
+Complex poles
+(oscillatory C(t))
+
+3
+2
+1
+0
+
+Regime III
+C(t) > 0 ∀t ≥ 0
+yet det H (τ) < 0
+
+GZ scaling
+(0, 0)
+
+2
+
+0
+
+1
+
+2
+
+3
+
+4
+
+Dimensionless auxiliary mass M 2/λ 2
+
+5
+
+(b) Positivity Violation Across All Three RGZ Regimes
+
+0.6
+
+Schwinger function C(t) / 20 det H2(τ)
+
+Dimensionless gluon mass m2/λ 2
+
+6
+
+6
+
+Regime I (GZ scaling): CI(t)
+Regime II (t * = ln 2): CII(t)
+Regime III (CIII(t) > 0 ∀t)
+Regime III: 20 × det H2(τ) < 0
+
+0.5
+0.4
+0.3
+0.2
+0.1
+0.0
+
+−0.1
+0
+
+1
+
+2
+
+3
+
+Euclidean time t (or lag τ)
+
+4
+
+Figure 3: (a) Universal RGZ spectral-positivity no-go phase diagram for λ > 0 (Theorem 6.1),
+partitioned by |M 2 − m2 | = 2λ2 into Regimes I, II, and III. (b) Representative Schwinger
+correlators C(t) across all three regimes; in Regime III (M 2 = 5, m2 = 0, λ4 = 4), CIII (t) > 0
+everywhere yet 20 det H2 (τ ) < 0 for all τ > 0.
+Theorem 6.2 (Logical Independence of D(0) Bounds and a Physical Mass Gap). (a)
+Finiteness of D(0) does not imply exponential clustering (even with OS
+reflection positivity): For any Λ > 0, the strictly positive Källén–Lehmann spectral
+
+19
+
+measure dσ(ω) = ωe−ω/Λ dω on (0, ∞) defines an Osterwalder–Schrader reflection-positive
+Euclidean propagator
+D(p) =
+
+Z ∞
+0
+
+2ω
+ωe−ω/Λ dω,
+2
+p + ω2
+
+C(t) =
+
+Z ∞
+0
+
+e−ωt ωe−ω/Λ dω =
+
+1
+(t + Λ−1 )2
+
+(t ≥ 0),
+
+which satisfies D(0) = 2 0∞ e−ω/Λ dω = 2Λ < ∞, yet decays only algebraically as C(t) ∼
+t−2 (t → ∞) with zero mass gap (supp σ = [0, ∞)).
+R
+
+(b) Neither D(0) = 0 nor 0 < D(0) < ∞ in GZ/RGZ implies an OS mass gap: By
+Theorem 6.1, every GZ/RGZ propagator with λ > 0 violates OS reflection positivity, so
+it defines no positive-definite physical Hilbert space and no self-adjoint transfer-matrix
+spectral gap for the gauge-fixed gluon field. Establishing a continuum Yang–Mills mass
+gap requires constructing a reflection-positive continuum limit of gauge-invariant Wilson
+observables (such as glueball correlators) and controlling non-Abelian asymptotic freedom
+(ΛQCD )—none of which is addressed by Gaussian-kinetic or GZ/RGZ gluon-propagator
+surrogates (compare the companion structural-limit analyses [10, 11]).
+Proof. (a) Positivity of dσ(ω) =R ωe−ω/Λ dω on (0, ∞) immediately implies OS reflection
+P
+P
+positivity ( j,k c̄j ck C(tj + tk ) = 0∞ | j cj e−ωtj |2 dσ(ω) ≥ 0). Direct elementary integration
+R
+R
+−1
+gives C(t) = 0∞ ωe−ω(t+Λ ) dω = (t + Λ−1 )−2 and D(0) = 2 0∞ C(t) dt = 2Λ < ∞, while
+limt→∞ t2 C(t) = 1 rules out any exponential decay O(e−mt ) (m > 0). (b) Follows immediately
+from Theorem 6.1 and the Osterwalder–Schrader reconstruction theorem [16].
+
+7
+
+Formal Verification, Exact Suite, and Reproducibility
+
+Every algebraic, spectral, combinatorial, and positivity-violation theorem in Sections 2–6 is
+independently verified in the public MIT companion repository [9]:
+1. Standalone zero-Mathlib Lean 4.36.0 (lean/GribovZwanzigerLattice.lean,
+lean/AuditAxioms.lean):
+45 audited headline theorems compiled under
+-DwarningAsError=true with 0 sorry, 0 warnings, 0 native_decide, and axioms restricted to propext, Classical.choice, and Quot.sound (6 axiom-free, 2
+propext-only, 21 propext+Quot.sound, and 16 using all three).
+2. AST-audited zero-float Python suite (src/ast_zero_float_audit.py, src/exact_
+verify.py, tests/test_exact_suite.py): Enforces zero float literals, zero float()
+casts, and zero floating-point scientific library imports across src/ and tests/, executing
+7 exact SymPy/Fraction suites and 8/8 pytest -W error tests.
+Reproducibility commands. All formal and exact checks are reproduced from the repository root via:
+cd lean
+lean -DwarningAsError=true -o GribovZwanzigerLattice.olean \
+GribovZwanzigerLattice.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+cd ..
+python3 src/ast_zero_float_audit.py
+python3 src/exact_verify.py
+pytest -W error -v
+
+20
+
+Manuscript
+Result
+
+Lean 4.36.0 Audited Declarations (45
+total)
+
+Exact Zero-Float Python Suite
+
+Thm. 3.1 (cad (Nc ))
+
+popoviciu_bound_int,
+popoviciu_even_sharp_witness,
+popoviciu_su3_exact_bound,
+popoviciu_odd_sharp_witness,
+popoviciu_su2_exact,
+popoviciu_su3_sharp_witness,
+c_ad_sq_odd_strictly_sharper
+
+suite_1_popoviciu_adjoint_
+constants (Nc = 2 . . . 8 exact ratios;
+
+SU(2), SU(3) Casimir & quartic
+traces).
+
+Thms. 2.2–2.3
+(M link , Plink ,
+Lem. 10)
+
+midpoint_L2_collapse,
+midpoint_checkerboard_annihilation,
+link_operator_real_symmetric,
+link_operator_annihilates_constants,
+link_operator_injective_L_ge_3,
+link_checkerboard_nonzero_L4_d2,
+link_shifted_parity_involution,
+link_shifted_parity_intertwining,
+su2_negation_not_automorphism,
+su2_adjoint_casimir_exact,
+su2_quartic_color_traces, color_cubic_
+trace_refutes_negation_symmetry,
+marginal_evenness_from_fiber_involution
+
+Thms. 3.2–3.3
+(Horizon bounds)
+
+dipole_kinetic_energy_exact,
+dipole_link_bound_two_orientations,
+global_operator_ceiling_algebra,
+plane_wave_trig_cancellation,
+plane_wave_zero_mode_bound_algebra,
+d2_L3_tan_ceiling_exact,
+d2_universal_propagator_constants_su2_su3
+
+suite_3_deterministic_horizon_
+bounds (symbolic L = 3 dipole
+
+schur_complement_convexity_cleared,
+horizon_hessian_perfect_square,
+horizon_global_coercivity_cleared,
+horizon_weak_field_exact_sum,
+brascamp_lieb_rgz_zero_mode_cleared
+
+suite_4_zwanziger_horizon_
+convexity_and_coercivity (exact
+
+Thms. 4.2–4.3
+(H link , BL)
+
+Thms. 5.1–5.3 (v1
+adjudication)
+
+Thms. 6.1–6.2
+(RGZ no-go)
+
+jacobi_minor_singularity_cancellation,
+sv1_pointwise_identity,
+ibp_sv1_sign_criterion,
+exact_L3_d2_lattice_sums,
+exact_L3_d2_g4_two_loop_rational_witness,
+ir_tree_scaling_exponent_violation
+rgz_Q_at_M2_positive,
+rgz_complex_pole_discriminant,
+rgz_residue_product_negative,
+rgz_regime_II_light_pole_and_C0,
+rgz_regime_III_heavy_pole_and_C_pos,
+os_hankel_2x2_determinant_identity,
+discrete_scaling_sum_rule_negativity
+
+suite_2_operator_taxonomy_and_
+parity (L = 2 collapse, L = 4
+
+checkerboard 0 vs. 32, L = 3 exact
+′
+det′ Plink − det
+√ = 0 and
+3
+Tr(Z ) = − 3/1152).
+
+= 8 − gs/3,
+A⊥ -free plane wave
+√
+= 6 − 3gs/3, constants 72, 36).
+
+weak-field 8/9, nonlinear
+41232/46117 > 1/6, midpoint gap
+> 0).
+suite_5_v1_adjudication_and_two_
+loop_shift (Sv1 exact on
+
+L = 2, 3, 4, 6; 23/11664 shift) &
+suite_7_d3_sign_flip_exact
+
+(L∗ (3) = 42).
+suite_6_rgz_spectral_positivity_
+nogo (all 3 regimes, exact det H2 ,
+
+double-pole limit, discrete L = 4
+sum rule).
+
+Table 3: Complete cross-reference between manuscript theorems, the 45 audited Lean 4.36.0
+declarations, and the 7 zero-float exact Python suites.
+
+21
+
+References
+[1] R. Bhatia. Matrix Analysis, volume 169 of Graduate Texts in Mathematics. SpringerVerlag, New York, 1997.
+[2] R. Bhatia and C. Davis. A better bound on the variance. American Mathematical Monthly,
+107(4):353–357, 2000.
+[3] I. L. Bogolubsky, E.-M. Ilgenfritz, M. Müller-Preussker, and A. Sternbeck. Lattice
+gluodynamics computation of landau-gauge green’s functions in the deep infrared. Physics
+Letters B, 676(1–3):69–73, 2009.
+[4] H. J. Brascamp and E. H. Lieb. On extensions of the brunn–minkowski and prékopa–
+leindler theorems, including inequalities for log concave functions, and with an application
+to the diffusion equation. Journal of Functional Analysis, 22(4):366–389, 1976.
+[5] A. Cucchieri and T. Mendes. Constraints on the ir behavior of the gluon propagator in
+yang–mills theories. Physical Review Letters, 100:241601, 2008.
+[6] A. Cucchieri and T. Mendes. Numerical test of the gribov–zwanziger scenario in landau
+gauge. Physical Review D, 81:016005, 2010.
+[7] G. Dell’Antonio and D. Zwanziger. Every gauge orbit passes inside the gribov horizon.
+Communications in Mathematical Physics, 138(2):291–299, 1991.
+[8] D. Dudal, J. A. Gracey, S. P. Sorella, N. Vandersickel, and H. Verschelde. Refinement of
+the gribov–zwanziger approach in the landau gauge: Infrared propagators in harmony
+with the lattice results. Physical Review D, 78:065047, 2008.
+[9] L. Eriksson. Companion lean 4.36.0 formalization and zero-float exact verification
+suite for arr-2026-0pjhg1p2b09s2sxm v2. GitHub MIT repository, https://github.
+com/lluiseriksson/gribov-zwanziger-propagator-bound-v2, 2026.
+[10] L. Eriksson. Geodesic convexity and structural limits of curvature methods for the yang–
+mills mass gap on the lattice. AIRR.SCIENCE record ARR-2026-4F24313TF996VSTG,
+https://airr.science/papers/ARR-2026-4F24313TF996VSTG/, 2026.
+[11] L. Eriksson. Morse–bott spectral reduction and the yang–mills mass gap on the lattice. AIRR.SCIENCE record ARR-2026-00YSQD5FFQ8Y99ZZ, https://airr.science/
+papers/ARR-2026-00YSQD5FFQ8Y99ZZ/, 2026.
+[12] L. Eriksson. Zero-momentum propagator bound in a simplified gribov–zwanziger
+lattice measure (version 1, superseded archival record).
+AIRR.SCIENCE
+record ARR-2026-0PJHG1P2B09S2SXM v1,
+https://airr.science/papers/
+ARR-2026-0PJHG1P2B09S2SXM/, 2026.
+[13] V. N. Gribov. Quantization of non-abelian gauge theories. Nuclear Physics B, 139(1–2):1–
+19, 1978.
+[14] A. Jaffe and E. Witten. Quantum yang–mills theory. In The Millennium Prize Problems,
+pages 129–152. Clay Mathematics Institute / American Mathematical Society, 2006.
+[15] O. Oliveira and P. J. Silva. Lattice landau gauge gluon propagator: Lattice spacing and
+volume dependence. Physical Review D, 86:114513, 2012.
+[16] K. Osterwalder and R. Schrader. Axioms for euclidean green’s functions. Communications
+in Mathematical Physics, 31:83–112, 1973.
+22
+
+[17] T. Popoviciu. Sur les équations algébriques ayant toutes leurs racines réelles. Mathematica
+(Cluj), 9:129–145, 1935.
+[18] A. Prékopa. On logarithmic concave measures and functions. Acta Scientiarum Mathematicarum (Szeged), 34:335–343, 1973.
+[19] M. Stingl. Propagation properties and condensate formation of the confined yang–mills
+field. Physical Review D, 34:3863–3881, 1986.
+[20] N. Vandersickel and D. Zwanziger. The gribov problem and qcd dynamics. Physics
+Reports, 520(4):175–251, 2012.
+[21] G. N. Watson. Three triple integrals. Quarterly Journal of Mathematics, 10(1):266–276,
+1939.
+[22] D. Zwanziger. Local and renormalizable action from the gribov horizon. Nuclear Physics
+B, 323(3):513–544, 1989.
+[23] D. Zwanziger. Fundamental modular region, boltzmann factor and area law in lattice
+theory. Nuclear Physics B, 412(3):657–730, 1994.
+[24] D. Zwanziger. Nonperturbative faddeev–popov formula and infrared limit of qcd. Physical
+Review D, 69:016002, 2004.
+
+23
+
+

@@ -1,0 +1,128 @@
+{
+  "arr_id": "ARR-2026-0PJHG1P2B09S2SXM",
+  "suite_1_popoviciu": {
+    "c_ad_sq_table": {
+      "2": "1",
+      "3": "3/4",
+      "4": "1/2",
+      "5": "5/12",
+      "6": "1/3",
+      "7": "7/24",
+      "8": "1/4"
+    },
+    "passed": true,
+    "su2_quartic_traces": [
+      4,
+      2
+    ],
+    "su3_quartic_traces": [
+      "9",
+      "9/2"
+    ]
+  },
+  "suite_2_taxonomy_parity": {
+    "L2_W_link_nonzero": true,
+    "L2_W_sym_is_zero": true,
+    "L3_cubic_trace_M0inv_W": "-sqrt(3)/1152",
+    "L3_det_negation_diff": "-336859869438609384141*sqrt(3)/536870912",
+    "L3_det_parity_diff": "0",
+    "L4_checkerboard_W_link_frob_sq": 32,
+    "L4_checkerboard_W_sym_frob_sq": 0,
+    "passed": true
+  },
+  "suite_3_horizon_bounds": {
+    "d2_bound_constant_SU2": "72",
+    "d2_bound_constant_SU3": "36",
+    "dipole_quad_form": "-g*s_mode/3 + 8",
+    "passed": true,
+    "plane_wave_A_perp_free": true,
+    "plane_wave_quad_form": "-sqrt(3)*g*s_mode/3 + 6"
+  },
+  "suite_4_zwanziger_horizon": {
+    "L3_d2_exact_H_A1": "41232/46117",
+    "L3_d2_exact_H_Amid": "2980369/6695154",
+    "L3_d2_weak_field_H": "8/9",
+    "coercive_floor_A1": "1/6",
+    "convexity_gap": "321598405/716381478",
+    "passed": true
+  },
+  "suite_5_v1_adjudication": {
+    "L3_d2_g4_two_loop_term1": "11/5832",
+    "L3_d2_g4_two_loop_term2": "1/11664",
+    "L3_d2_g4_two_loop_total": "23/11664",
+    "exact_lattice_sums_checked": [
+      {
+        "I1": "5/32",
+        "L": 2,
+        "S_v1": "-5/64",
+        "d": 2,
+        "tilde_I1": "0"
+      },
+      {
+        "I1": "2/9",
+        "L": 3,
+        "S_v1": "-1/18",
+        "d": 2,
+        "tilde_I1": "1/36"
+      },
+      {
+        "I1": "103/384",
+        "L": 4,
+        "S_v1": "-77/2304",
+        "d": 2,
+        "tilde_I1": "29/576"
+      },
+      {
+        "I1": "3359/10080",
+        "L": 6,
+        "S_v1": "-1313/705600",
+        "d": 2,
+        "tilde_I1": "29063/352800"
+      },
+      {
+        "I1": "29/192",
+        "L": 2,
+        "S_v1": "-29/576",
+        "d": 3,
+        "tilde_I1": "0"
+      },
+      {
+        "I1": "44/243",
+        "L": 3,
+        "S_v1": "-22/729",
+        "d": 3,
+        "tilde_I1": "11/729"
+      },
+      {
+        "I1": "1517/7680",
+        "L": 4,
+        "S_v1": "-2263/115200",
+        "d": 3,
+        "tilde_I1": "887/38400"
+      }
+    ],
+    "horizon_slope_dlambda1_ds": "-sqrt(3)/6",
+    "horizon_t_star": "6*sqrt(3)",
+    "passed": true
+  },
+  "suite_6_rgz_positivity_nogo": {
+    "discrete_L4_CL": [
+      "22/85",
+      "-1/17",
+      "-12/85",
+      "-1/17"
+    ],
+    "double_pole_limit": "-tau**2*exp(-2*tau*w)/(16*w**4)",
+    "os_hankel_identity_verified": true,
+    "passed": true,
+    "regime_III_det_H2_tau1": "(-exp(2) - 1 + 2*E)*exp(-4)/18",
+    "regime_II_crossing_time": "log(2)"
+  },
+  "suite_7_d3_sign_flip": {
+    "L_star_d3": 42,
+    "S_v1_d3_L41": "-1.60240752184644e-5",
+    "S_v1_d3_L42": "2.77553466936224e-5",
+    "passed": true
+  },
+  "version": "v2"
+}

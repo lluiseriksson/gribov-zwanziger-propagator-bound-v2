@@ -1,0 +1,13 @@
+{
+  "manuscript": "MIT",
+  "metadata": "CC0-1.0",
+  "code": [
+    {"spdx": "MIT", "path": "src"},
+    {"spdx": "MIT", "path": "lean"},
+    {"spdx": "MIT", "path": "tests"},
+    {"spdx": "MIT", "path": "scripts"}
+  ],
+  "data": [
+    {"spdx": "MIT", "path": "data"}
+  ]
+}

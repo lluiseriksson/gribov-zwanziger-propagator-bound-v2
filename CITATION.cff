@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or exact verification suite, please cite ARR-2026-0PJHG1P2B09S2SXM v2."
+title: "Exact Finite-Volume Gribov-Zwanziger Lattice Measures: Link-Difference Faddeev-Popov Geometry, Deterministic Horizon Bounds, Brascamp-Lieb Propagator Inequalities, Spectral Positivity No-Go Theorems, and Complete Adjudication of Version 1"
+version: "2.0.0"
+date-released: "2026-12-09"
+license: MIT
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+identifiers:
+  - type: url
+    value: "https://airr.science/papers/ARR-2026-0PJHG1P2B09S2SXM/"
+repository-code: "https://github.com/lluiseriksson/gribov-zwanziger-propagator-bound-v2"

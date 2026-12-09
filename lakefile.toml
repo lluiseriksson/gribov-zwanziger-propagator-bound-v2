@@ -1,0 +1,7 @@
+name = "GribovZwanzigerLattice"
+version = "2.0.0"
+defaultTargets = ["GribovZwanzigerLattice"]
+
+[[lean_lib]]
+name = "GribovZwanzigerLattice"
+srcDir = "lean"
